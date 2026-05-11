@@ -1,0 +1,2204 @@
+Counting objects: 100% (5890/5890), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4188/4188), done.
+Writing objects: 100% (5890/5890), 83.62 MiB | 5.19 MiB/s, done.
+Total 5890 (delta 3721), reused 3206 (delta 1623), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3721/3721), done.
+remote: fatal: did not receive expected object c3157a9fcdd1ae58a95b18a9df00a0133e5b8bc6
+error: remote unpack failed: index-pack failed
+To https://github.com/shawngao1006/RamapoWars.io.git
+ ! [remote rejected] main -> main (failed)
+error: failed to push some refs to 'https://github.com/shawngao1006/RamapoWars.io.git'
+~/workspace$ git push --np-thin -u origin main
+error: unknown option `np-thin'
+usage: git push [<options>] [<repository> [<refspec>...]]
+
+    -v, --[no-]verbose    be more verbose
+    -q, --[no-]quiet      be more quiet
+    --[no-]repo <repository>
+                          repository
+    --[no-]all            push all branches
+    --[no-]branches       alias of --all
+    --[no-]mirror         mirror all refs
+    -d, --[no-]delete     delete refs
+    --[no-]tags           push tags (can't be used with --all or --branches or --mirror)
+    -n, --[no-]dry-run    dry run
+    --[no-]porcelain      machine-readable output
+    -f, --[no-]force      force updates
+    --[no-]force-with-lease[=<refname>:<expect>]
+                          require old value of ref to be at this value
+    --[no-]force-if-includes
+                          require remote updates to be integrated locally
+    --[no-]recurse-submodules (check|on-demand|no)
+                          control recursive pushing of submodules
+    --[no-]thin           use thin pack
+    --[no-]receive-pack <receive-pack>
+                          receive pack program
+    --[no-]exec <receive-pack>
+                          receive pack program
+    -u, --[no-]set-upstream
+                          set upstream for git pull/status
+    --[no-]progress       force progress reporting
+    --[no-]prune          prune locally removed refs
+    --no-verify           bypass pre-push hook
+    --verify              opposite of --no-verify
+    --[no-]follow-tags    push missing but relevant tags
+    --[no-]signed[=(yes|no|if-asked)]
+                          GPG sign the push
+    --[no-]atomic         request atomic transaction on remote side
+    -o, --[no-]push-option <server-specific>
+                          option to transmit
+    -4, --ipv4            use IPv4 addresses only
+    -6, --ipv6            use IPv6 addresses only
+
+~/workspace$ git checkout --orphan fresh- main
+Switched to a new branch 'fresh-'
+~/workspace$ git add -A
+~/workspace$ git commit -m "Initial commit"
+husky - DEPRECATED
+
+Please remove the following two lines from .husky/pre-commit:
+
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+They WILL FAIL in v10.0.0
+
+⚠ Skipping backup because there’s no initial commit yet. This might result in data loss.
+
+✔ Preparing lint-staged...
+⚠ Running tasks for staged files...
+  ✔ package.json — 856 files (chunk 1/2)...
+  ❯ package.json — 855 files (chunk 2/2)...
+    ❯ **/* — 855 files
+      ✖ eslint --fix [FAILED]
+      ◼ prettier --ignore-unknown --write
+✔ Applying modifications from tasks...
+
+✖ eslint --fix:
+
+/home/runner/workspace/resources/flags/tv.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/tw.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/tz.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/ua.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/ug.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/uk.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/uk_us_flag.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/um.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/un.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/us.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/ussr.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/uy.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/uz.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/va.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/valencia.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/vc.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/ve.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/venice.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/vg.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/vi.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/vn.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/vu.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/west_germany.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/wf.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/ws.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/xk.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/xx.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/ye.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/yt.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/yugoslavia.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/za.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/zm.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/flags/zw.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/fonts/overpass-bold.woff
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/fonts/overpass.woff
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/fonts/round_6x6_modified.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/fonts/round_6x6_modified.xml
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/icons/discord.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/icons/github-mark-white.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/icons/github-mark.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/icons/icon512_maskable.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/icons/icon512_rounded.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirWarshipIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirWarshipOption.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirWarshipUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AircraftCarrierIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirportBuildingUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirportCloseup.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirportIconNew.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirportIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AirportUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceIconBlack.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceIconBlack.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceRequestBlackIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AllianceRequestWhiteIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AnchorIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/AnchorIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BackIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BattleshipIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BoatIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BoatIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BoatIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BoatIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BombDefenseIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BombDefenseUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BomberPlaneOption.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BomberPlaneUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BuildIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/BuildIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ChatIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/CityIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/CityIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/CityIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/CrownIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/CrownIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DarkModeIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/Destroyer.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DestroyerIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DisabledIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DisabledIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DisconnectedIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DiscordIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DonateGoldIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DonateGoldIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DonateTroopIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DoomsdayBombIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DoomsdayBombUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DoomsdayBunkerIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/DoomsdayBunkerUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/EmbargoBlackIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/EmbargoWhiteIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/EmojiIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/EmojiIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/EuropeBackground.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/EuropeBackground.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/EuropeBackground.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ExitIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ExplosionIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/FactoryIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/FactoryUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/Favicon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/Favicon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/FighterPlaneOption.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/FighterPlaneUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/FocusIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/GameplayScreenshot.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/GoldCoinIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/HeavyTankOption.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/HeavyTankUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/InfoIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/InfoIconRegularWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/InfoIconSolidWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/LeaderboardIconRegularWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/LeaderboardIconSolidWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/LightTankOption.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/LightTankUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/MIRVIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/MastersIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/Megaphone.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/MissileSiloIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/MissileSiloUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/MissileSiloUnit.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/MouseIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/MushroomCloudIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/NewsIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/NinjaIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/NukeIconRed.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/NukeIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/NukeIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/NukeUnitIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/NukeUnitIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/OpenFrontLogo.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/OpenFrontLogo.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/OpenFrontLogoDark.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/PauseIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/PlayIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/PopulationIconSolidWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/PortIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/QuestionMarkIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/RandomMap.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ReplayRegularIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ReplaySolidIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SamLauncherIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SamLauncherUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SamLauncherUnitWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SettingIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ShieldIcon-1.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ShieldIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ShieldIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ShieldIconBlack.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/ShieldIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/StopIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SwordIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SwordIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SwordIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/SwordIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TargetIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TargetIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TargetIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TargetIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TeamIconRegularWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TeamIconSolidWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TempleIcon.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TerrainMapFrontPage.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TerrainMapFrontPage.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TradingIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TraitorIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TraitorIconBlack.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TraitorIconBlack.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TraitorIconLightRed.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TraitorIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TraitorIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TreeIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/TroopIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/VehicleFactoryIconWhite.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/VehicleFactoryOption.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/VehicleFactoryUnit.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/WorkerIconBlack.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/WorkerIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/XIcon.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/city1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/city2.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/city3.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/city4.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/city5.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fort0.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fort1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fort2.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fort3.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fort4.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fort5.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fort6.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/fortAlt1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/port2.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/port3.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/port4.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/port5.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/portAlt1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/silo2.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/silo3.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/silo5.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/silo6.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/Extra/siloA45.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/badges/trainStationBadge.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/cityAlt1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/cityAlt1_old.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/factoryAlt1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/fortAlt2_old.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/fortAlt3.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/port1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/port1_old.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo1-reloading.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo1-reloading_old.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo1_old.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo4-reloading.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo4-reloading_od.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo4.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/buildings/silo4_old.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/cross_pixel.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/extra/DonateTroopIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/extra/DonateTroopIconWhiteUnder_2.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/extra/DonateTroopIconWhiteUnder_3.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/extra/DonateTroopIconWhite_3.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/extra/gunAndSoldier.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/allianceRequest.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/ally2.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/controlPanel.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/crown.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/embargo.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/eventsPanel.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/eventsPanelAttack.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/infoMenu2.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/infoMenu2Ally.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/leaderboard2.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/options2.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/playerInfoOverlay.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/radialMenu2.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/radialMenuAlly.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/stopTrading.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/helpModal/traitor2.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/logo/dark_pumpkin.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/logo/frontwars.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/logo/fw.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/logo/fw.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/logo/halloween.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/music.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/images/violet_evergarden_pattern.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/ar.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/bg.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/bn.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/cs.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/da.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/de.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/debug.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/en.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/eo.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/es.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/fi.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/fr.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/gl.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/he.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/hi.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/hu.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/it.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/ja.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/ko.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/mk.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/nl.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/pl.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/pt-BR.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/pt-PT.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/ru.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/sh.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/sk.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/sl.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/sv-SE.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/tp.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/tr.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/uk.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/lang/zh-CN.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/africa/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/africa/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/africa/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/africa/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/asia/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/asia/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/asia/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/asia/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/australia/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/australia/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/australia/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/australia/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/baikal/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/baikal/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/baikal/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/baikal/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/betweentwoseas/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/betweentwoseas/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/betweentwoseas/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/betweentwoseas/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/blacksea/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/blacksea/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/blacksea/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/blacksea/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/britannia/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/britannia/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/britannia/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/britannia/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/chunghq/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/chunghq/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/chunghq/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/chunghq/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/completeworldmap/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/completeworldmap/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/completeworldmap/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/completeworldmap/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/deglaciatedantarctica/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/deglaciatedantarctica/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/deglaciatedantarctica/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/deglaciatedantarctica/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/eastasia/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/eastasia/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/eastasia/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/eastasia/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europe/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europe/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europe/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europe/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europeclassic/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europeclassic/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europeclassic/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/europeclassic/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/falklandislands/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/falklandislands/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/falklandislands/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/falklandislands/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/faroeislands/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/faroeislands/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/faroeislands/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/faroeislands/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/gatewaytotheatlantic/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/gatewaytotheatlantic/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/gatewaytotheatlantic/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/gatewaytotheatlantic/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/giantworldmap/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/giantworldmap/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/giantworldmap/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/giantworldmap/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/halkidiki/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/halkidiki/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/halkidiki/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/halkidiki/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/iceland/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/iceland/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/iceland/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/iceland/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/italia/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/italia/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/italia/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/italia/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/jesusworld/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/jesusworld/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/jesusworld/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/jesusworld/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mars/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mars/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mars/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mars/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/marsrevised/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/marsrevised/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/marsrevised/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/marsrevised/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/masonhq/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/masonhq/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/masonhq/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/masonhq/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mena/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mena/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mena/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/mena/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northamerica/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northamerica/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northamerica/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northamerica/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northernhemisphere/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northernhemisphere/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northernhemisphere/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/northernhemisphere/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/oceania/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/oceania/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/oceania/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/oceania/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/onepieceworld/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/onepieceworld/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/onepieceworld/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/onepieceworld/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pangaea/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pangaea/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pangaea/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pangaea/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pluto/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pluto/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pluto/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/pluto/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/southamerica/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/southamerica/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/southamerica/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/southamerica/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/straitofgibraltar/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/straitofgibraltar/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/straitofgibraltar/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/straitofgibraltar/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/violetevergardenworld/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/violetevergardenworld/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/violetevergardenworld/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/violetevergardenworld/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/world/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/world/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/world/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/world/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/yenisei/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/yenisei/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/yenisei/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/maps/yenisei/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/buildings/cityAlt1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/buildings/factoryAlt1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/buildings/fortAlt2.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/buildings/fortAlt3.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/buildings/port1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/buildings/silo1.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/buildings/silo4.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/svg/MissileSiloIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/images/svg/SamLauncherIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/svg/MissileSiloIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/non-commercial/svg/SamLauncherIconWhite.svg
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/privacy-policy.html
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/robots.txt
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sounds/effects/chung-siren.mp3
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sounds/effects/coin.mp3
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/aircraftcarrier.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/atombomb.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/bigsmoke.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/bomberplane.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/conquestSword.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/dust.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/fighterplane.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/hydrogenbomb.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/miniExplosion.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/minifire.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/mirv.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/mirv2.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/nukeExplosion.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/samExplosion.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/samMissile.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/sinkingShip.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/smoke.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/smokeAndFire.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/tradeship.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/trainCarriage.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/trainCarriageLoaded.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/trainEngine.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/transportship.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/unitExplosion.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/sprites/warship.png
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/terms-of-service.html
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/resources/version.txt
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/scripts/gen_map.js
+  0:0  error  Parsing error: /home/runner/workspace/scripts/gen_map.js was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject
+
+/home/runner/workspace/scripts/generate_chunghq_map.cjs
+  0:0  error  Parsing error: /home/runner/workspace/scripts/generate_chunghq_map.cjs was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject
+
+/home/runner/workspace/scripts/generate_onepiece_map.cjs
+  0:0  error  Parsing error: /home/runner/workspace/scripts/generate_onepiece_map.cjs was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject
+
+/home/runner/workspace/scripts/generate_onepiece_map.py
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/scripts/generate_veworld_map.cjs
+  0:0  error  Parsing error: /home/runner/workspace/scripts/generate_veworld_map.cjs was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject
+
+/home/runner/workspace/scripts/processCarrierImages.mjs
+  0:0  error  Parsing error: /home/runner/workspace/scripts/processCarrierImages.mjs was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject
+
+/home/runner/workspace/setup.sh
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/AdProvider.ts
+  84:7  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+/home/runner/workspace/src/client/ClientGameRunner.ts
+  251:36  error  'NodeJS' is not defined                                no-undef
+  653:5   error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  731:1   error  File has too many lines (808). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/client/Cosmetics.ts
+   6:9  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  10:5  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+/home/runner/workspace/src/client/CrazyGamesSDK.ts
+  2:13  error  Use a `type` instead of an `interface`  @typescript-eslint/consistent-type-definitions
+
+/home/runner/workspace/src/client/GoogleAdElement.ts
+  5:13  error  Use a `type` instead of an `interface`  @typescript-eslint/consistent-type-definitions
+
+/home/runner/workspace/src/client/HostLobbyModal.ts
+   61:28  error  'NodeJS' is not defined                                no-undef
+  107:1   error  This line has a length of 332. Maximum allowed is 120  max-len
+  162:1   error  This line has a length of 475. Maximum allowed is 120  max-len
+  700:1   error  File has too many lines (830). Maximum allowed is 650  max-lines
+  799:1   error  This line has a length of 152. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/InputHandler.ts
+  171:25  error  'NodeJS' is not defined                                no-undef
+  176:35  error  'NodeJS' is not defined                                no-undef
+  177:38  error  'NodeJS' is not defined                                no-undef
+  775:1   error  File has too many lines (700). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/client/JoinPrivateLobbyModal.ts
+  22:28  error  'NodeJS' is not defined                                no-undef
+  66:1   error  This line has a length of 411. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/LICENSE-GPL.txt
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/LangSelector.ts
+  200:11  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  201:38  error  Unsafe argument of type `any` assigned to a parameter of type `Record<string, any>`  @typescript-eslint/no-unsafe-argument
+  213:15  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  217:11  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  218:11  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  219:11  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  220:11  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  235:13  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  236:13  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  240:13  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  259:22  error  Unsafe spread of an `any[]` array type                                               @typescript-eslint/no-unsafe-argument
+  357:11  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  421:11  error  Unsafe assignment of an `any` value                                                  @typescript-eslint/no-unsafe-assignment
+  427:27  error  Unsafe argument of type `any` assigned to a parameter of type `Record<string, any>`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/client/LanguageModal.ts
+   95:1   error  This line has a length of 210. Maximum allowed is 120                   max-len
+  101:1   error  This line has a length of 158. Maximum allowed is 120                   max-len
+  107:54  error  Unsafe argument of type `any` assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/client/LocalServer.ts
+   42:30  error  'NodeJS' is not defined                                no-undef
+  167:1   error  This line has a length of 122. Maximum allowed is 120  max-len
+  241:9   error  Unsafe assignment of an error typed value              @typescript-eslint/no-unsafe-assignment
+
+/home/runner/workspace/src/client/Main.ts
+    61:13  error  Use a `type` instead of an `interface`                                  @typescript-eslint/consistent-type-definitions
+    75:13  error  Use a `type` instead of an `interface`                                  @typescript-eslint/consistent-type-definitions
+   755:11  error  Unsafe assignment of an `any` value                                     @typescript-eslint/no-unsafe-assignment
+   759:56  error  Unsafe argument of type `any` assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+   791:1   error  File has too many lines (1249). Maximum allowed is 650                  max-lines
+   902:1   error  This line has a length of 208. Maximum allowed is 120                   max-len
+   906:1   error  This line has a length of 152. Maximum allowed is 120                   max-len
+   948:1   error  This line has a length of 129. Maximum allowed is 120                   max-len
+   979:1   error  This line has a length of 143. Maximum allowed is 120                   max-len
+  1155:1   error  This line has a length of 142. Maximum allowed is 120                   max-len
+  1384:1   error  This line has a length of 151. Maximum allowed is 120                   max-len
+
+/home/runner/workspace/src/client/NitroPaySDK.ts
+  2:13  error  Use a `type` instead of an `interface`  @typescript-eslint/consistent-type-definitions
+
+/home/runner/workspace/src/client/PublicLobby.ts
+  124:1  error  This line has a length of 154. Maximum allowed is 120  max-len
+  131:1  error  This line has a length of 121. Maximum allowed is 120  max-len
+  134:1  error  This line has a length of 127. Maximum allowed is 120  max-len
+  138:1  error  This line has a length of 135. Maximum allowed is 120  max-len
+  174:1  error  This line has a length of 134. Maximum allowed is 120  max-len
+  176:1  error  This line has a length of 206. Maximum allowed is 120  max-len
+  182:1  error  This line has a length of 134. Maximum allowed is 120  max-len
+  184:1  error  This line has a length of 184. Maximum allowed is 120  max-len
+  205:1  error  This line has a length of 153. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/Scale.ts
+  26:11  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+/home/runner/workspace/src/client/SinglePlayerModal.ts
+  528:1  error  This line has a length of 157. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/TerritoryPatternsModal.ts
+   95:1  error  This line has a length of 125. Maximum allowed is 120  max-len
+  231:1  error  This line has a length of 213. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/TokenLoginModal.ts
+  17:26  error  'NodeJS' is not defined  no-undef
+
+/home/runner/workspace/src/client/Transport.ts
+  440:35  error  Unsafe argument of type `any` assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  699:9   error  Forbidden non-null assertion                                            @typescript-eslint/no-non-null-assertion
+  741:1   error  File has too many lines (773). Maximum allowed is 650                   max-lines
+
+/home/runner/workspace/src/client/UserSettingModal.ts
+  391:23  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  410:23  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+/home/runner/workspace/src/client/Utils.ts
+   96:9  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  135:9  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+/home/runner/workspace/src/client/components/Difficulties.ts
+   73:1  error  This line has a length of 835. Maximum allowed is 120   max-len
+   87:1  error  This line has a length of 1819. Maximum allowed is 120  max-len
+  102:1  error  This line has a length of 323. Maximum allowed is 120   max-len
+
+/home/runner/workspace/src/client/components/PatternButton.ts
+  116:1   error  This line has a length of 121. Maximum allowed is 120  max-len
+  125:17  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  140:1   error  This line has a length of 134. Maximum allowed is 120  max-len
+  156:15  error  Expected '===' and instead saw '=='                    eqeqeq
+  185:1   error  This line has a length of 174. Maximum allowed is 120  max-len
+  213:15  error  Expected '===' and instead saw '=='                    eqeqeq
+  224:12  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/components/baseComponents/setting/SettingSlider.ts
+  32:11  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  38:11  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+/home/runner/workspace/src/client/components/baseComponents/stats/PlayerStatsTable.ts
+   64:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+   65:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+   66:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+   67:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+   71:38  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+   72:38  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+   73:38  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+   74:38  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+   98:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+   99:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+  100:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+  104:38  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+  105:38  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+  106:38  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+  136:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+  137:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+  138:21  error  Unsafe assignment of an error typed value                                              @typescript-eslint/no-unsafe-assignment
+  142:58  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+  143:58  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+  144:58  error  Unsafe argument of type error typed assigned to a parameter of type `number | bigint`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/client/components/ui/ActionButton.ts
+  36:1  error  This line has a length of 122. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/data/countries.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/index.html
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/components/button.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/components/controls.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/components/modal.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/components/setting.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/core/flag-animation.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/core/typography.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/core/variables.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/layout/container.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/layout/footer.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/layout/header.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/desktop/styles/modal/chat.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/graphics/AnimatedSpriteLoader.ts
+  157:11  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  197:23  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/NameBoxCalculator.ts
+   84:9   error  Unsafe assignment of type `any[][]` to a variable of type `boolean[][]`  @typescript-eslint/no-unsafe-assignment
+  107:9   error  Unsafe assignment of type `any[]` to a variable of type `number[]`       @typescript-eslint/no-unsafe-assignment
+  146:29  error  Forbidden non-null assertion                                             @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/SpriteLoader.ts
+  136:15  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  222:12  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/TransformHandler.ts
+  24:23  error  'NodeJS' is not defined  no-undef
+
+/home/runner/workspace/src/client/graphics/layers/AircraftCarrierUI.ts
+  104:1  error  This line has a length of 123. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/AirportUI.ts
+  124:1  error  This line has a length of 123. Maximum allowed is 120  max-len
+  127:1  error  This line has a length of 151. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/BuildMenu.ts
+  682:1  error  File has too many lines (703). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/client/graphics/layers/ChatDisplay.ts
+  130:1  error  This line has a length of 185. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/ChatModal.ts
+  195:7  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/layers/DoomsdayTimer.ts
+  104:1  error  This line has a length of 420. Maximum allowed is 120  max-len
+  105:1  error  This line has a length of 372. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/EmojiTable.ts
+  45:41  error  Unsafe argument of type error typed assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  67:1   error  This line has a length of 128. Maximum allowed is 120                         max-len
+  92:1   error  This line has a length of 134. Maximum allowed is 120                         max-len
+
+/home/runner/workspace/src/client/graphics/layers/EventsDisplay.ts
+   101:3   error  Unsafe assignment of type `Map<any, boolean>` to a variable of type `Map<MessageCategory, boolean>`  @typescript-eslint/no-unsafe-assignment
+   119:7   error  Unsafe array destructuring of a tuple element with an `any` value                                    @typescript-eslint/no-unsafe-assignment
+   754:1   error  File has too many lines (1250). Maximum allowed is 650                                               max-lines
+   764:1   error  This line has a length of 127. Maximum allowed is 120                                                max-len
+  1120:1   error  This line has a length of 123. Maximum allowed is 120                                                max-len
+  1154:27  error  Unsafe argument of type error typed assigned to a parameter of type `MessageCategory`                @typescript-eslint/no-unsafe-argument
+  1160:48  error  Unsafe argument of type error typed assigned to a parameter of type `MessageCategory`                @typescript-eslint/no-unsafe-argument
+  1207:1   error  This line has a length of 128. Maximum allowed is 120                                                max-len
+  1243:1   error  This line has a length of 154. Maximum allowed is 120                                                max-len
+  1287:1   error  This line has a length of 157. Maximum allowed is 120                                                max-len
+
+/home/runner/workspace/src/client/graphics/layers/GameLeftSidebar.ts
+  46:25  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  90:1   error  This line has a length of 235. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/GameRightSidebar.ts
+  121:1  error  This line has a length of 201. Maximum allowed is 120  max-len
+  152:1  error  This line has a length of 159. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/Leaderboard.ts
+  257:1  error  This line has a length of 148. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/MainRadialMenu.ts
+   93:7   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+   98:13  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  100:13  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  150:7   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  155:13  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  157:13  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/layers/MultiTabModal.ts
+  124:1  error  This line has a length of 122. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/NameLayer.ts
+  209:1  error  This line has a length of 123. Maximum allowed is 120  max-len
+  692:1  error  This line has a length of 137. Maximum allowed is 120  max-len
+  736:1  error  File has too many lines (657). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/client/graphics/layers/PlayerActionHandler.ts
+  111:67  error  Unsafe argument of type `any` assigned to a parameter of type `string | undefined`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/client/graphics/layers/PlayerInfoOverlay.ts
+  471:1  error  This line has a length of 161. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/PlayerPanel.ts
+  232:41  error  Unsafe argument of type error typed assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  239:41  error  Unsafe argument of type error typed assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  334:11  error  Unsafe assignment of an error typed value                                     @typescript-eslint/no-unsafe-assignment
+  427:1   error  This line has a length of 127. Maximum allowed is 120                         max-len
+  713:1   error  File has too many lines (761). Maximum allowed is 650                         max-lines
+
+/home/runner/workspace/src/client/graphics/layers/RadialMenu.ts
+  273:32  error  Unsafe argument of type `any` assigned to a parameter of type `Selection<SVGGElement, unknown, null, undefined>`      @typescript-eslint/no-unsafe-argument
+  355:34  error  Unsafe argument of type `any` assigned to a parameter of type `Selection<SVGPathElement, unknown, null, undefined>`   @typescript-eslint/no-unsafe-argument
+  505:20  error  Unsafe argument of type `any` assigned to a parameter of type `Event`                                                 @typescript-eslint/no-unsafe-argument
+  511:20  error  Unsafe argument of type `any` assigned to a parameter of type `Event`                                                 @typescript-eslint/no-unsafe-argument
+  558:33  error  Forbidden non-null assertion                                                                                          @typescript-eslint/no-non-null-assertion
+  566:39  error  Unsafe argument of type `any` assigned to a parameter of type `Selection<SVGImageElement, unknown, null, undefined>`  @typescript-eslint/no-unsafe-argument
+  758:1   error  File has too many lines (899). Maximum allowed is 650                                                                 max-lines
+  942:29  error  Forbidden non-null assertion                                                                                          @typescript-eslint/no-non-null-assertion
+  942:52  error  Forbidden non-null assertion                                                                                          @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/layers/RadialMenuElements.ts
+  117:28  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  121:45  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  136:51  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  151:46  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  166:46  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  183:7   error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  201:7   error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  215:66  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  228:68  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  265:15  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  266:43  error  Unsafe argument of type error typed assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  287:50  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/layers/ReplayPanel.ts
+  49:9  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/layers/SendResourceModal.ts
+  255:1  error  This line has a length of 141. Maximum allowed is 120  max-len
+  274:1  error  This line has a length of 134. Maximum allowed is 120  max-len
+  285:1  error  This line has a length of 137. Maximum allowed is 120  max-len
+  385:1  error  This line has a length of 122. Maximum allowed is 120  max-len
+  394:1  error  This line has a length of 139. Maximum allowed is 120  max-len
+  413:1  error  This line has a length of 137. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/SettingsModal.ts
+  216:1  error  This line has a length of 122. Maximum allowed is 120  max-len
+  238:1  error  This line has a length of 122. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/StructureDrawingUtils.ts
+  225:44  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  306:14  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  326:14  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  333:17  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  400:9   error  Unsafe assignment of an error typed value                                     @typescript-eslint/no-unsafe-assignment
+  404:39  error  Unsafe argument of type error typed assigned to a parameter of type `number`  @typescript-eslint/no-unsafe-argument
+  405:40  error  Unsafe argument of type error typed assigned to a parameter of type `number`  @typescript-eslint/no-unsafe-argument
+  406:21  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  645:17  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  665:17  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  708:19  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+  716:1   error  File has too many lines (688). Maximum allowed is 650                         max-lines
+  730:20  error  Forbidden non-null assertion                                                  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/layers/StructureIconsLayer.ts
+  315:29  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  528:9   error  Use 'includes()' method instead                        @typescript-eslint/prefer-includes
+  585:11  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  720:1   error  File has too many lines (766). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/client/graphics/layers/StructureLayer.ts
+  370:17  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/client/graphics/layers/UnitDisplay.ts
+  360:1  error  This line has a length of 189. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/UnitLayer.ts
+  245:1  error  This line has a length of 149. Maximum allowed is 120   max-len
+  772:1  error  File has too many lines (1003). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/client/graphics/layers/UnitSelectionPanel.ts
+  230:1  error  This line has a length of 123. Maximum allowed is 120  max-len
+  285:1  error  This line has a length of 136. Maximum allowed is 120  max-len
+  306:1  error  This line has a length of 136. Maximum allowed is 120  max-len
+  316:1  error  This line has a length of 138. Maximum allowed is 120  max-len
+  326:1  error  This line has a length of 140. Maximum allowed is 120  max-len
+  336:1  error  This line has a length of 142. Maximum allowed is 120  max-len
+  346:1  error  This line has a length of 140. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/VehicleFactoryUI.ts
+  104:1  error  This line has a length of 123. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/graphics/layers/WinModal.ts
+  52:1  error  This line has a length of 215. Maximum allowed is 120  max-len
+  66:1  error  This line has a length of 197. Maximum allowed is 120  max-len
+  72:1  error  This line has a length of 197. Maximum allowed is 120  max-len
+
+/home/runner/workspace/src/client/jwt.ts
+   93:29  error  Unsafe argument of type error typed assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+  100:33  error  Unsafe argument of type error typed assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/client/mobile/index.html
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/components/button.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/components/controls.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/components/mobile-menu.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/components/modal.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/components/setting.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/core/flag-animation.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/core/typography.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/core/variables.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/layout/container.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/layout/footer.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/layout/header.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/mobile/styles/modal/chat.css
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/src/client/sound/SoundManager.ts
+  46:47  error  Unsafe argument of type error typed assigned to a parameter of type `string`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/core/CosmeticSchemas.ts
+  16:3  error  Expected object keys to be in ascending order. 'colorPalettes' should be before 'product'     sort-keys
+  24:3  error  Expected object keys to be in ascending order. 'isArchived' should be before 'secondary'      sort-keys
+  31:3  error  Expected object keys to be in ascending order. 'colorPalette' should be before 'patternData'  sort-keys
+  40:3  error  Expected object keys to be in ascending order. 'colorPalettes' should be before 'patterns'    sort-keys
+
+/home/runner/workspace/src/core/CustomFlag.ts
+  42:3  error  Expected object keys to be in ascending order. 'aa' should be before 'z'  sort-keys
+
+/home/runner/workspace/src/core/Schemas.ts
+  172:3  error  Expected object keys to be in ascending order. 'doomsdayEnabled' should be before 'waterNukes'  sort-keys
+  395:3  error  Expected object keys to be in ascending order. 'type' should be before 'unitId'                 sort-keys
+  418:3  error  Expected object keys to be in ascending order. 'carrierId' should be before 'type'              sort-keys
+  423:3  error  Expected object keys to be in ascending order. 'carrierId' should be before 'type'              sort-keys
+  428:3  error  Expected object keys to be in ascending order. 'code' should be before 'type'                   sort-keys
+  435:3  error  Expected object keys to be in ascending order. 'targetPlayerName' should be before 'type'       sort-keys
+  670:3  error  Expected object keys to be in ascending order. 'config' should be before 'gameID'               sort-keys
+  673:3  error  Expected object keys to be in ascending order. 'start' should be before 'turns'                 sort-keys
+  674:3  error  Expected object keys to be in ascending order. 'end' should be before 'start'                   sort-keys
+
+/home/runner/workspace/src/core/Util.ts
+  210:5  error  Expected object keys to be in ascending order. 'config' should be before 'gameID'  sort-keys
+  213:5  error  Expected object keys to be in ascending order. 'start' should be before 'turns'    sort-keys
+  214:5  error  Expected object keys to be in ascending order. 'end' should be before 'start'      sort-keys
+
+/home/runner/workspace/src/core/configuration/ConfigLoader.ts
+  48:44  error  Unsafe argument of type `any` assigned to a parameter of type `object | null`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/core/configuration/DefaultConfig.ts
+  181:11  error  Unsafe assignment of an error typed value                                     @typescript-eslint/no-unsafe-assignment
+  183:11  error  Unsafe assignment of an error typed value                                     @typescript-eslint/no-unsafe-assignment
+  184:22  error  Unsafe argument of type error typed assigned to a parameter of type `number`  @typescript-eslint/no-unsafe-argument
+  184:77  error  Unsafe argument of type error typed assigned to a parameter of type `number`  @typescript-eslint/no-unsafe-argument
+
+/home/runner/workspace/src/core/execution/AirWarshipExecution.ts
+  118:37  error  Expected object keys to be in ascending order. 'distSquared' should be before 'unit'  sort-keys
+
+/home/runner/workspace/src/core/execution/BomberPlaneExecution.ts
+  170:11  error  Expected object keys to be in ascending order. 'tile' should be before 'type'  sort-keys
+
+/home/runner/workspace/src/core/execution/CHUNGExecution.ts
+  568:77  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  737:1   error  File has too many lines (739). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/core/execution/FakeHumanExecution.ts
+  296:12  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  767:1   error  File has too many lines (684). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/core/execution/HeavyTankExecution.ts
+  165:23  error  Expected object keys to be in ascending order. 'dist' should be before 'tile'  sort-keys
+  169:21  error  Forbidden non-null assertion                                                   @typescript-eslint/no-non-null-assertion
+  174:33  error  Expected object keys to be in ascending order. 'dist' should be before 'tile'  sort-keys
+  198:42  error  Expected object keys to be in ascending order. 'dist' should be before 'tile'  sort-keys
+
+/home/runner/workspace/src/core/execution/JesusExecution.ts
+  164:22  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  165:12  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  166:11  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  215:47  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  216:47  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  224:49  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  225:49  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  436:46  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  468:15  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  585:20  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  591:17  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  615:22  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  616:12  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  617:11  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  665:7   error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  759:44  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  781:1   error  File has too many lines (737). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/core/execution/KoleGriffinExecution.ts
+  133:10  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  134:10  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/core/execution/LightTankExecution.ts
+  165:23  error  Expected object keys to be in ascending order. 'dist' should be before 'tile'  sort-keys
+  169:21  error  Forbidden non-null assertion                                                   @typescript-eslint/no-non-null-assertion
+  174:33  error  Expected object keys to be in ascending order. 'dist' should be before 'tile'  sort-keys
+  198:42  error  Expected object keys to be in ascending order. 'dist' should be before 'tile'  sort-keys
+
+/home/runner/workspace/src/core/execution/MasonExecution.ts
+  181:7   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  186:9   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  187:10  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  187:35  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  198:11  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  199:11  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  199:35  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  200:11  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  200:36  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  202:19  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  202:44  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  205:12  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  205:45  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  229:7   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  241:9   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  274:9   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+  277:9   error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/core/execution/MsChungExecution.ts
+  124:37  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+/home/runner/workspace/src/core/execution/RaidBossExecution.ts
+  312:22  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  313:12  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  314:12  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  376:14  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  423:14  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  428:9   error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  429:10  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  429:35  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  440:11  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  441:11  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  441:35  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  442:11  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  442:36  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  444:19  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  444:44  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  446:17  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  446:50  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  471:7   error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  594:7   error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  607:9   error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  640:9   error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  642:53  error  Forbidden non-null assertion                           @typescript-eslint/no-non-null-assertion
+  734:1   error  File has too many lines (671). Maximum allowed is 650  max-lines
+
+/home/runner/workspace/src/core/execution/utils/BotBehavior.ts
+  740:9   error  Expected object keys to be in ascending order. 'myTiles' should be before 'tick'  sort-keys
+  746:18  error  Forbidden non-null assertion                                                      @typescript-eslint/no-non-null-assertion
+  756:9   error  Expected object keys to be in ascending order. 'myTiles' should be before 'tick'  sort-keys
+  860:1   error  File has too many lines (705). Maximum allowed is 650                             max-lines
+
+/home/runner/workspace/src/core/game/GameView.ts
+  437:9  error  Expected object keys to be in ascending order. 'g' should be before 'r'           sort-keys
+  438:9  error  Expected object keys to be in ascending order. 'b' should be before 'g'           sort-keys
+  514:7  error  Expected object keys to be in ascending order. 'flag' should be before 'pattern'  sort-keys
+  518:7  error  Expected object keys to be in ascending order. 'flag' should be before 'pattern'  sort-keys
+  744:1  error  File has too many lines (774). Maximum allowed is 650                             max-lines
+
+/home/runner/workspace/src/core/game/TerrainMapLoader.ts
+  55:19  error  Expected object keys to be in ascending order. 'max' should be before 'min'  sort-keys
+  56:20  error  Expected object keys to be in ascending order. 'max' should be before 'min'  sort-keys
+
+/home/runner/workspace/src/core/game/UserSettings.ts
+  171:7  error  Expected object keys to be in ascending order. 'colorPalette' should be before 'patternData'  sort-keys
+
+/home/runner/workspace/src/core/worker/Worker.worker.ts
+  59:13  error  Expected object keys to be in ascending order. 'error' should be before 'type'  sort-keys
+
+/home/runner/workspace/src/server/MapPlaylist.ts
+   51:3   error  Expected object keys to be in ascending order. 'ChungHQ' should be before 'World'     sort-keys
+  114:64  error  Expected object keys to be in ascending order. 'economyMode' should be before 'mode'  sort-keys
+  123:58  error  Expected object keys to be in ascending order. 'economyMode' should be before 'mode'  sort-keys
+  206:40  error  Expected object keys to be in ascending order. 'economyMode' should be before 'mode'  sort-keys
+
+/home/runner/workspace/src/server/Master.ts
+  292:9   error  Expected object keys to be in ascending order. 'firstSeen' should be before 'username'  sort-keys
+  294:9   error  Expected object keys to be in ascending order. 'date' should be before 'lastSeen'       sort-keys
+  297:9   error  Expected object keys to be in ascending order. 'inGame' should be before 'soloGameId'   sort-keys
+  340:9   error  Expected object keys to be in ascending order. 'firstSeen' should be before 'username'  sort-keys
+  342:9   error  Expected object keys to be in ascending order. 'isOnline' should be before 'lastSeen'   sort-keys
+  343:9   error  Expected object keys to be in ascending order. 'inGame' should be before 'isOnline'     sort-keys
+  344:9   error  Expected object keys to be in ascending order. 'gameId' should be before 'inGame'       sort-keys
+  349:25  error  Expected object keys to be in ascending order. 'date' should be before 'entries'        sort-keys
+  378:7   error  Expected object keys to be in ascending order. 'savedAt' should be before 'turns'       sort-keys
+  456:45  error  Expected object keys to be in ascending order. 'message' should be before 'type'        sort-keys
+
+/home/runner/workspace/src/server/README.md
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/startup.sh
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/supervisord.conf
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/big_plains/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/big_plains/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/big_plains/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/big_plains/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/giantworldmap/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/giantworldmap/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/giantworldmap/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/giantworldmap/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/half_land_half_ocean/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/half_land_half_ocean/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/half_land_half_ocean/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/half_land_half_ocean/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/ocean_and_land/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/ocean_and_land/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/ocean_and_land/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/ocean_and_land/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/plains/manifest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/plains/map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/plains/mini_map.bin
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tests/testdata/maps/plains/thumbnail.webp
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tsconfig.jest.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/tsconfig.json
+  0:0  warning  File ignored because no matching configuration was supplied
+
+/home/runner/workspace/update.sh
+  0:0  warning  File ignored because no matching configuration was supplied
+
+✖ 878 problems (349 errors, 529 warnings)
+
+husky - pre-commit script failed (code 1)
+~/workspace$ git push origin fresh-main:main --force
+error: src refspec fresh-main does not match any
+error: failed to push some refs to 'https://github.com/shawngao1006/RamapoWars.io.git'
+~/workspace$ 
