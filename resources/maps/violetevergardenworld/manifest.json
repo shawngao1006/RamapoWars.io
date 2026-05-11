@@ -1,0 +1,271 @@
+{
+  "map": {
+    "height": 800,
+    "num_land_tiles": 532851,
+    "width": 1200
+  },
+  "mini_map": {
+    "height": 400,
+    "num_land_tiles": 133212,
+    "width": 600
+  },
+  "name": "Violet Evergarden World",
+  "nations": [
+    {
+      "name": "Trigger Country",
+      "coordinates": [
+        697,
+        64
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Land of Opportunity",
+      "coordinates": [
+        996,
+        152
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Galladariku Empire",
+      "coordinates": [
+        591,
+        189
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Empire of Gardalik",
+      "coordinates": [
+        520,
+        231
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Genital Golgi",
+      "coordinates": [
+        517,
+        255
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Vallaania Country",
+      "coordinates": [
+        782,
+        260
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Republic of Sorbus",
+      "coordinates": [
+        1046,
+        295
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Rontarno",
+      "coordinates": [
+        301,
+        149
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Fluegel Kingdom",
+      "coordinates": [
+        333,
+        313
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Drossel Kingdom",
+      "coordinates": [
+        230,
+        349
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Genetrix",
+      "coordinates": [
+        244,
+        419
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Anshel Kingdom",
+      "coordinates": [
+        143,
+        452
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Plansle",
+      "coordinates": [
+        261,
+        470
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Astrelea",
+      "coordinates": [
+        255,
+        524
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Aidefika",
+      "coordinates": [
+        112,
+        548
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Graintent",
+      "coordinates": [
+        169,
+        611
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Ankuryeumu",
+      "coordinates": [
+        540,
+        330
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Aruaie",
+      "coordinates": [
+        545,
+        412
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Hinschutrihi",
+      "coordinates": [
+        348,
+        419
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Overberg",
+      "coordinates": [
+        443,
+        486
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Shunaberu",
+      "coordinates": [
+        386,
+        536
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Leidenschaftlich",
+      "coordinates": [
+        488,
+        536
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Leidenstadt",
+      "coordinates": [
+        504,
+        573
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Salubert Seacoast",
+      "coordinates": [
+        800,
+        384
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Tolesia",
+      "coordinates": [
+        1024,
+        419
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Botiachuya",
+      "coordinates": [
+        713,
+        453
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Lehhelt",
+      "coordinates": [
+        795,
+        494
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Gnizen Countries",
+      "coordinates": [
+        1050,
+        506
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Laredentook",
+      "coordinates": [
+        874,
+        579
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Vivace Country",
+      "coordinates": [
+        762,
+        606
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Yongyard Country",
+      "coordinates": [
+        757,
+        653
+      ],
+      "strength": 2
+    },
+    {
+      "name": "Multi-Countries",
+      "coordinates": [
+        899,
+        653
+      ],
+      "strength": 2
+    }
+  ]
+}

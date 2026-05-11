@@ -1,0 +1,1797 @@
+{
+  "map": {
+    "height": 1000,
+    "num_land_tiles": 651609,
+    "width": 2000
+  },
+  "mini_map": {
+    "height": 500,
+    "num_land_tiles": 158550,
+    "width": 1000
+  },
+  "name": "Complete World Map",
+  "nations": [
+    {
+      "coordinates": [
+        375,
+        272
+      ],
+      "flag": "us",
+      "name": "United States",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        372,
+        136
+      ],
+      "flag": "ca",
+      "name": "Canada",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        375,
+        374
+      ],
+      "flag": "mx",
+      "name": "Mexico",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        431,
+        418
+      ],
+      "flag": "gt",
+      "name": "Guatemala",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        440,
+        407
+      ],
+      "flag": "bz",
+      "name": "Belize",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        451,
+        423
+      ],
+      "flag": "hn",
+      "name": "Honduras",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        438,
+        428
+      ],
+      "flag": "sv",
+      "name": "El Salvador",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        458,
+        433
+      ],
+      "flag": "ni",
+      "name": "Nicaragua",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        467,
+        453
+      ],
+      "flag": "cr",
+      "name": "Costa Rica",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        484,
+        460
+      ],
+      "flag": "pa",
+      "name": "Panama",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        500,
+        378
+      ],
+      "flag": "cu",
+      "name": "Cuba",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        503,
+        402
+      ],
+      "flag": "jm",
+      "name": "Jamaica",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        532,
+        396
+      ],
+      "flag": "ht",
+      "name": "Haiti",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        542,
+        396
+      ],
+      "flag": "do",
+      "name": "Dominican Republic",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        594,
+        447
+      ],
+      "flag": "tt",
+      "name": "Trinidad and Tobago",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        511,
+        366
+      ],
+      "flag": "bs",
+      "name": "Bahamas",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        604,
+        432
+      ],
+      "flag": "bb",
+      "name": "Barbados",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        596,
+        427
+      ],
+      "flag": "lc",
+      "name": "Saint Lucia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        594,
+        431
+      ],
+      "flag": "vc",
+      "name": "Saint Vincent and the Grenadines",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        592,
+        438
+      ],
+      "flag": "gd",
+      "name": "Grenada",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        591,
+        408
+      ],
+      "flag": "ag",
+      "name": "Antigua and Barbuda",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        593,
+        418
+      ],
+      "flag": "dm",
+      "name": "Dominica",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        585,
+        406
+      ],
+      "flag": "kn",
+      "name": "Saint Kitts and Nevis",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        524,
+        474
+      ],
+      "flag": "co",
+      "name": "Colombia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        593,
+        473
+      ],
+      "flag": "ve",
+      "name": "Venezuela",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        607,
+        482
+      ],
+      "flag": "gy",
+      "name": "Guyana",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        624,
+        488
+      ],
+      "flag": "sr",
+      "name": "Suriname",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        498,
+        523
+      ],
+      "flag": "ec",
+      "name": "Ecuador",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        542,
+        603
+      ],
+      "flag": "pe",
+      "name": "Peru",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        575,
+        614
+      ],
+      "flag": "bo",
+      "name": "Bolivia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        637,
+        567
+      ],
+      "flag": "br",
+      "name": "Brazil",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        613,
+        652
+      ],
+      "flag": "py",
+      "name": "Paraguay",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        539,
+        725
+      ],
+      "flag": "cl",
+      "name": "Chile",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        596,
+        705
+      ],
+      "flag": "ar",
+      "name": "Argentina",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        656,
+        678
+      ],
+      "flag": "uy",
+      "name": "Uruguay",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        925,
+        186
+      ],
+      "flag": "gb",
+      "name": "United Kingdom",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        887,
+        183
+      ],
+      "flag": "ie",
+      "name": "Ireland",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        831,
+        112
+      ],
+      "flag": "is",
+      "name": "Iceland",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        969,
+        133
+      ],
+      "flag": "no",
+      "name": "Norway",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1064,
+        101
+      ],
+      "flag": "se",
+      "name": "Sweden",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1062,
+        133
+      ],
+      "flag": "fi",
+      "name": "Finland",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        997,
+        171
+      ],
+      "flag": "dk",
+      "name": "Denmark",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        970,
+        193
+      ],
+      "flag": "nl",
+      "name": "Netherlands",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        966,
+        203
+      ],
+      "flag": "be",
+      "name": "Belgium",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        975,
+        209
+      ],
+      "flag": "lu",
+      "name": "Luxembourg",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        958,
+        220
+      ],
+      "flag": "fr",
+      "name": "France",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        982,
+        246
+      ],
+      "flag": "mc",
+      "name": "Monaco",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        949,
+        253
+      ],
+      "flag": "ad",
+      "name": "Andorra",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        908,
+        264
+      ],
+      "flag": "es",
+      "name": "Spain",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        895,
+        271
+      ],
+      "flag": "pt",
+      "name": "Portugal",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        997,
+        205
+      ],
+      "flag": "aura_f",
+      "name": "Germany",
+      "strength": 3
+    },
+    {
+      "coordinates": [
+        987,
+        227
+      ],
+      "flag": "ch",
+      "name": "Switzerland",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        995,
+        225
+      ],
+      "flag": "li",
+      "name": "Liechtenstein",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1020,
+        223
+      ],
+      "flag": "at",
+      "name": "Austria",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1004,
+        250
+      ],
+      "flag": "it",
+      "name": "Italy",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1011,
+        245
+      ],
+      "flag": "sm",
+      "name": "San Marino",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1011,
+        257
+      ],
+      "flag": "va",
+      "name": "Vatican",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1022,
+        293
+      ],
+      "flag": "mt",
+      "name": "Malta",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1028,
+        209
+      ],
+      "flag": "cz",
+      "name": "Czechia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1051,
+        215
+      ],
+      "flag": "sk",
+      "name": "Slovakia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1046,
+        193
+      ],
+      "flag": "pl",
+      "name": "Poland",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1048,
+        225
+      ],
+      "flag": "hu",
+      "name": "Hungary",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1073,
+        243
+      ],
+      "flag": "ro",
+      "name": "Romania",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1101,
+        223
+      ],
+      "flag": "md",
+      "name": "Moldova",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1099,
+        211
+      ],
+      "flag": "ua",
+      "name": "Ukraine",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1061,
+        188
+      ],
+      "flag": "by",
+      "name": "Belarus",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1076,
+        176
+      ],
+      "flag": "lt",
+      "name": "Lithuania",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1099,
+        165
+      ],
+      "flag": "lv",
+      "name": "Latvia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1082,
+        155
+      ],
+      "flag": "ee",
+      "name": "Estonia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1028,
+        237
+      ],
+      "flag": "hr",
+      "name": "Croatia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1024,
+        231
+      ],
+      "flag": "si",
+      "name": "Slovenia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1041,
+        243
+      ],
+      "flag": "ba",
+      "name": "Bosnia and Herzegovina",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1059,
+        244
+      ],
+      "flag": "rs",
+      "name": "Serbia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1050,
+        252
+      ],
+      "flag": "me",
+      "name": "Montenegro",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1063,
+        259
+      ],
+      "flag": "mk",
+      "name": "North Macedonia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1055,
+        261
+      ],
+      "flag": "al",
+      "name": "Albania",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1059,
+        253
+      ],
+      "flag": "xk",
+      "name": "Kosovo",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1085,
+        251
+      ],
+      "flag": "bg",
+      "name": "Bulgaria",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1064,
+        274
+      ],
+      "flag": "gr",
+      "name": "Greece",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1127,
+        299
+      ],
+      "flag": "cy",
+      "name": "Cyprus",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1344,
+        136
+      ],
+      "flag": "ru",
+      "name": "Russia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1161,
+        274
+      ],
+      "flag": "tr",
+      "name": "Turkey",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1186,
+        256
+      ],
+      "flag": "ge",
+      "name": "Georgia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1194,
+        267
+      ],
+      "flag": "am",
+      "name": "Armenia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1209,
+        265
+      ],
+      "flag": "az",
+      "name": "Azerbaijan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1276,
+        239
+      ],
+      "flag": "kz",
+      "name": "Kazakhstan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1302,
+        260
+      ],
+      "flag": "uz",
+      "name": "Uzbekistan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1274,
+        268
+      ],
+      "flag": "tm",
+      "name": "Turkmenistan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1342,
+        274
+      ],
+      "flag": "tj",
+      "name": "Tajikistan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1363,
+        261
+      ],
+      "flag": "kg",
+      "name": "Kyrgyzstan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1308,
+        311
+      ],
+      "flag": "af",
+      "name": "Afghanistan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1331,
+        329
+      ],
+      "flag": "pk",
+      "name": "Pakistan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1368,
+        373
+      ],
+      "flag": "in",
+      "name": "India",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1415,
+        341
+      ],
+      "flag": "np",
+      "name": "Nepal",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1427,
+        336
+      ],
+      "flag": "bt",
+      "name": "Bhutan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1452,
+        368
+      ],
+      "flag": "bd",
+      "name": "Bangladesh",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1397,
+        463
+      ],
+      "flag": "lk",
+      "name": "Sri Lanka",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1356,
+        488
+      ],
+      "flag": "mv",
+      "name": "Maldives",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1483,
+        408
+      ],
+      "flag": "mm",
+      "name": "Myanmar",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1537,
+        426
+      ],
+      "flag": "th",
+      "name": "Thailand",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1523,
+        402
+      ],
+      "flag": "la",
+      "name": "Laos",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1551,
+        415
+      ],
+      "flag": "vn",
+      "name": "Vietnam",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1534,
+        435
+      ],
+      "flag": "kh",
+      "name": "Cambodia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1557,
+        491
+      ],
+      "flag": "my",
+      "name": "Malaysia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1527,
+        503
+      ],
+      "flag": "sg",
+      "name": "Singapore",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1589,
+        485
+      ],
+      "flag": "bn",
+      "name": "Brunei",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1511,
+        524
+      ],
+      "flag": "id",
+      "name": "Indonesia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1632,
+        465
+      ],
+      "flag": "ph",
+      "name": "Philippines",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1651,
+        566
+      ],
+      "flag": "tl",
+      "name": "Timor-Leste",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1524,
+        328
+      ],
+      "flag": "cn",
+      "name": "China",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1537,
+        186
+      ],
+      "flag": "mn",
+      "name": "Mongolia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1659,
+        268
+      ],
+      "flag": "kp",
+      "name": "North Korea",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1664,
+        293
+      ],
+      "flag": "kr",
+      "name": "South Korea",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1710,
+        290
+      ],
+      "flag": "jp",
+      "name": "Japan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1610,
+        364
+      ],
+      "flag": "tw",
+      "name": "Taiwan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1238,
+        309
+      ],
+      "flag": "ir",
+      "name": "Iran",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1189,
+        311
+      ],
+      "flag": "iq",
+      "name": "Iraq",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1155,
+        299
+      ],
+      "flag": "sy",
+      "name": "Syria",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1143,
+        306
+      ],
+      "flag": "lb",
+      "name": "Lebanon",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1137,
+        320
+      ],
+      "flag": "il",
+      "name": "Israel",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1140,
+        318
+      ],
+      "flag": "ps",
+      "name": "Palestine",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1147,
+        326
+      ],
+      "flag": "jo",
+      "name": "Jordan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1178,
+        351
+      ],
+      "flag": "sa",
+      "name": "Saudi Arabia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1210,
+        334
+      ],
+      "flag": "kw",
+      "name": "Kuwait",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1226,
+        354
+      ],
+      "flag": "bh",
+      "name": "Bahrain",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1230,
+        358
+      ],
+      "flag": "qa",
+      "name": "Qatar",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1246,
+        366
+      ],
+      "flag": "ae",
+      "name": "United Arab Emirates",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1255,
+        382
+      ],
+      "flag": "om",
+      "name": "Oman",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1209,
+        418
+      ],
+      "flag": "ye",
+      "name": "Yemen",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        853,
+        373
+      ],
+      "flag": "ma",
+      "name": "Morocco",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        918,
+        342
+      ],
+      "flag": "dz",
+      "name": "Algeria",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        991,
+        305
+      ],
+      "flag": "tn",
+      "name": "Tunisia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1030,
+        332
+      ],
+      "flag": "ly",
+      "name": "Libya",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1092,
+        335
+      ],
+      "flag": "eg",
+      "name": "Egypt",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1112,
+        406
+      ],
+      "flag": "sd",
+      "name": "Sudan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1110,
+        469
+      ],
+      "flag": "ss",
+      "name": "South Sudan",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1154,
+        443
+      ],
+      "flag": "et",
+      "name": "Ethiopia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1160,
+        419
+      ],
+      "flag": "er",
+      "name": "Eritrea",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1181,
+        440
+      ],
+      "flag": "dj",
+      "name": "Djibouti",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1201,
+        475
+      ],
+      "flag": "so",
+      "name": "Somalia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1155,
+        506
+      ],
+      "flag": "ke",
+      "name": "Kenya",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1121,
+        506
+      ],
+      "flag": "ug",
+      "name": "Uganda",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1110,
+        524
+      ],
+      "flag": "rw",
+      "name": "Rwanda",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1110,
+        533
+      ],
+      "flag": "bi",
+      "name": "Burundi",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1138,
+        549
+      ],
+      "flag": "tz",
+      "name": "Tanzania",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1138,
+        622
+      ],
+      "flag": "mz",
+      "name": "Mozambique",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1133,
+        594
+      ],
+      "flag": "mw",
+      "name": "Malawi",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1075,
+        615
+      ],
+      "flag": "zm",
+      "name": "Zambia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1110,
+        634
+      ],
+      "flag": "zw",
+      "name": "Zimbabwe",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1076,
+        646
+      ],
+      "flag": "bw",
+      "name": "Botswana",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1030,
+        665
+      ],
+      "flag": "na",
+      "name": "Namibia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1075,
+        707
+      ],
+      "flag": "za",
+      "name": "South Africa",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1102,
+        692
+      ],
+      "flag": "ls",
+      "name": "Lesotho",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1119,
+        673
+      ],
+      "flag": "sz",
+      "name": "Eswatini",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1045,
+        585
+      ],
+      "flag": "ao",
+      "name": "Angola",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1074,
+        508
+      ],
+      "flag": "cd",
+      "name": "Democratic Republic of Congo",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1025,
+        518
+      ],
+      "flag": "cg",
+      "name": "Republic of Congo",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1059,
+        469
+      ],
+      "flag": "cf",
+      "name": "Central African Republic",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1010,
+        475
+      ],
+      "flag": "cm",
+      "name": "Cameroon",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        986,
+        451
+      ],
+      "flag": "ng",
+      "name": "Nigeria",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1052,
+        420
+      ],
+      "flag": "td",
+      "name": "Chad",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        963,
+        410
+      ],
+      "flag": "ne",
+      "name": "Niger",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        918,
+        408
+      ],
+      "flag": "ml",
+      "name": "Mali",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        878,
+        390
+      ],
+      "flag": "mr",
+      "name": "Mauritania",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        861,
+        427
+      ],
+      "flag": "sn",
+      "name": "Senegal",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        853,
+        430
+      ],
+      "flag": "gm",
+      "name": "Gambia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        856,
+        439
+      ],
+      "flag": "gw",
+      "name": "Guinea-Bissau",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        878,
+        445
+      ],
+      "flag": "gn",
+      "name": "Guinea",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        875,
+        460
+      ],
+      "flag": "sl",
+      "name": "Sierra Leone",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        887,
+        473
+      ],
+      "flag": "lr",
+      "name": "Liberia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        909,
+        469
+      ],
+      "flag": "ci",
+      "name": "C\u00f4te d'Ivoire",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        935,
+        463
+      ],
+      "flag": "gh",
+      "name": "Ghana",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        945,
+        460
+      ],
+      "flag": "tg",
+      "name": "Togo",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        954,
+        455
+      ],
+      "flag": "bj",
+      "name": "Benin",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        929,
+        433
+      ],
+      "flag": "bf",
+      "name": "Burkina Faso",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1008,
+        518
+      ],
+      "flag": "ga",
+      "name": "Gabon",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        997,
+        500
+      ],
+      "flag": "gq",
+      "name": "Equatorial Guinea",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        978,
+        511
+      ],
+      "flag": "st",
+      "name": "Sao Tome and Principe",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        805,
+        415
+      ],
+      "flag": "cv",
+      "name": "Cabo Verde",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1194,
+        627
+      ],
+      "flag": "mg",
+      "name": "Madagascar",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1185,
+        583
+      ],
+      "flag": "km",
+      "name": "Comoros",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1254,
+        541
+      ],
+      "flag": "sc",
+      "name": "Seychelles",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1266,
+        636
+      ],
+      "flag": "mu",
+      "name": "Mauritius",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1679,
+        657
+      ],
+      "flag": "au",
+      "name": "Australia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1890,
+        775
+      ],
+      "flag": "nz",
+      "name": "New Zealand",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1772,
+        549
+      ],
+      "flag": "pg",
+      "name": "Papua New Guinea",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1947,
+        622
+      ],
+      "flag": "fj",
+      "name": "Fiji",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1845,
+        567
+      ],
+      "flag": "sb",
+      "name": "Solomon Islands",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1885,
+        609
+      ],
+      "flag": "vu",
+      "name": "Vanuatu",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        10,
+        596
+      ],
+      "flag": "ws",
+      "name": "Samoa",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        10,
+        634
+      ],
+      "flag": "to",
+      "name": "Tonga",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1924,
+        506
+      ],
+      "flag": "ki",
+      "name": "Kiribati",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1834,
+        469
+      ],
+      "flag": "fm",
+      "name": "Micronesia",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1907,
+        469
+      ],
+      "flag": "mh",
+      "name": "Marshall Islands",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1702,
+        466
+      ],
+      "flag": "pw",
+      "name": "Palau",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1884,
+        515
+      ],
+      "flag": "nr",
+      "name": "Nauru",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        1953,
+        561
+      ],
+      "flag": "tv",
+      "name": "Tuvalu",
+      "strength": 1
+    },
+    {
+      "coordinates": [
+        709,
+        57
+      ],
+      "flag": "gl",
+      "name": "Greenland",
+      "strength": 1
+    }
+  ]
+}

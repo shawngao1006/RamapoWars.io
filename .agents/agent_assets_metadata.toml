@@ -1,0 +1,19 @@
+uploads = []
+
+[[generated]]
+id = "C1-0dzlG0WWmBr3nDzYG3"
+uri = "file://resources/images/VehicleFactoryIconWhite.png"
+type = "image"
+title = "Vehicle factory icon"
+
+[[outputs]]
+id = "CZx30cTCSzjS_ygQwqhUd"
+uri = "file://static/flags/aura_f.png"
+type = "image"
+title = "Aura Flag (aura_f.png)"
+
+[[outputs]]
+id = "_F3_PnrELeOE9lLeuxYB6"
+uri = "file://resources/maps/onepieceworld/thumbnail.webp"
+type = "image"
+title = "One Piece World v4 — wide Red Line + Reverse Mountain passage"

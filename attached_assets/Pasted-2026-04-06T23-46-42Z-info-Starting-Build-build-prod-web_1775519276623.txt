@@ -1,0 +1,130 @@
+2026-04-06T23:46:42Z info: Starting Build
+
+> build-prod
+> webpack --config webpack.config.js --mode production
+
+
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+assets by status 157 MiB [cached] 1116 assets
+Entrypoint main = js/runtime.9c534df407c67376a67a.js js/vendors.68cd9e3dff95be40fb1a.js js/main.d55ad3f042bc106fe2c8.js 96 auxiliary assets
+orphan modules 4.78 MiB [orphan] 1510 modules
+runtime modules 11.5 KiB 32 modules
+cacheable modules 5.19 MiB (javascript) 11.6 MiB (asset)
+  modules by path ./node_modules/ 2.81 MiB 393 modules
+  asset modules 11.6 MiB (asset) 3.98 KiB (javascript)
+    modules by path ./resources/images/ 288 KiB (asset) 2.87 KiB (javascript) 70 modules
+    modules by path ./resources/sprites/*.png 11.7 KiB (asset) 882 bytes (javascript) 21 modules
+    modules by path ./proprietary/sounds/music/*.mp3 11.3 MiB (asset) 126 bytes (javascript) 3 modules
+    + 3 modules
+  modules by path ./src/ 2.37 MiB
+    modules by path ./src/client/mobile/ 130 KiB 14 modules
+    modules by path ./src/client/desktop/ 118 KiB 13 modules
+    ./src/client/Main.ts + 247 modules 1.67 MiB [built] [code generated]
+    ./src/core/worker/Worker.worker.ts + 95 modules 475 KiB [built] [code generated]
+  + 6 modules
+
+ERROR in /home/runner/workspace/src/client/ClientGameRunner.ts
+./src/client/ClientGameRunner.ts 8:2-20
+[tsl] ERROR in /home/runner/workspace/src/client/ClientGameRunner.ts(8,3)
+      TS2305: Module '"../core/schemas"' has no exported member 'PlayerCosmeticRefs'.
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/HostLobbyModal.ts
+./src/client/HostLobbyModal.ts 694:10-21
+[tsl] ERROR in /home/runner/workspace/src/client/HostLobbyModal.ts(694,11)
+      TS2353: Object literal may only specify known properties, and 'gameMapSize' does not exist in type 'Partial<{ bots: number; difficulty: Difficulty; disableNPCs: boolean; donateGold: boolean; donateTroops: boolean; gameMap: GameMapType; gameMode: GameMode; ... 7 more ...; playerTeams?: number | ... 3 more ... | undefined; }>'.
+ @ ./src/client/Main.ts 15:0-50 253:29-43
+
+ERROR in /home/runner/workspace/src/client/HostLobbyModal.ts
+./src/client/HostLobbyModal.ts 777:12-33
+[tsl] ERROR in /home/runner/workspace/src/client/HostLobbyModal.ts(777,13)
+      TS2769: No overload matches this call.
+  Overload 1 of 2, '(onfulfilled?: ((value: unknown) => void | PromiseLike<void>) | null | undefined, onrejected?: ((reason: unknown) => PromiseLike<never>) | null | undefined): Promise<void>', gave the following error.
+    Argument of type '(data: GameInfo) => void' is not assignable to parameter of type '(value: unknown) => void | PromiseLike<void>'.
+      Types of parameters 'data' and 'value' are incompatible.
+        Type 'unknown' is not assignable to type '{ gameID: string; clients?: { clientID: string; username: string; }[] | undefined; gameConfig?: { bots: number; difficulty: Difficulty; disableNPCs: boolean; donateGold: boolean; donateTroops: boolean; ... 9 more ...; playerTeams?: number | ... 3 more ... | undefined; } | undefined; msUntilStart?: number | undefined...'.
+  Overload 2 of 2, '(onfulfilled?: ((value: unknown) => void | PromiseLike<void>) | null | undefined, onrejected?: ((reason: any) => PromiseLike<never>) | null | undefined): Promise<...>', gave the following error.
+    Argument of type '(data: GameInfo) => void' is not assignable to parameter of type '(value: unknown) => void | PromiseLike<void>'.
+      Types of parameters 'data' and 'value' are incompatible.
+        Type 'unknown' is not assignable to type '{ gameID: string; clients?: { clientID: string; username: string; }[] | undefined; gameConfig?: { bots: number; difficulty: Difficulty; disableNPCs: boolean; donateGold: boolean; donateTroops: boolean; ... 9 more ...; playerTeams?: number | ... 3 more ... | undefined; } | undefined; msUntilStart?: number | undefined...'.
+ @ ./src/client/Main.ts 15:0-50 253:29-43
+
+ERROR in /home/runner/workspace/src/client/InputHandler.ts
+./src/client/InputHandler.ts 167:23-29
+[tsl] ERROR in /home/runner/workspace/src/client/InputHandler.ts(167,24)
+      TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: { [s: string]: unknown; } | ArrayLike<unknown>): [string, unknown][]', gave the followi
+assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 32:0-57 180:12-26
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts
+./src/client/graphics/layers/TerritoryLayer.ts 23:10-19
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts(23,11)
+      TS2564: Property 'imageData' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 32:0-57 180:12-26
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts
+./src/client/graphics/layers/TerritoryLayer.ts 24:10-30
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts(24,11)
+      TS2564: Property 'alternativeImageData' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 32:0-57 180:12-26
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts
+./src/client/graphics/layers/TerritoryLayer.ts 39:10-25
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts(39,11)
+      TS2564: Property 'highlightCanvas' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 32:0-57 180:12-26
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts
+./src/client/graphics/layers/TerritoryLayer.ts 40:10-26
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/TerritoryLayer.ts(40,11)
+      TS2564: Property 'highlightContext' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 32:0-57 180:12-26
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/UILayer.ts
+./src/client/graphics/layers/UILayer.ts 28:10-16
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/UILayer.ts(28,11)
+      TS2564: Property 'canvas' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 33:0-43 185:12-19
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/UILayer.ts
+./src/client/graphics/layers/UILayer.ts 29:10-17
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/UILayer.ts(29,11)
+      TS2564: Property 'context' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 33:0-43 185:12-19
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/UnitDisplay.ts
+./src/client/graphics/layers/UnitDisplay.ts 23:9-13
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/UnitDisplay.ts(23,10)
+      TS2564: Property 'game' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 34:0-51 133:33-44
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/UnitDisplay.ts
+./src/client/graphics/layers/UnitDisplay.ts 24:9-17
+[tsl] ERROR in /home/runner/workspace/src/client/graphics/layers/UnitDisplay.ts(24,10)
+      TS2564: Property 'eventBus' has no initializer and is not definitely assigned in the constructor.
+ @ ./src/client/graphics/GameRenderer.ts 34:0-51 133:33-44
+ @ ./src/client/ClientGameRunner.ts 16:0-57 69:25-39
+ @ ./src/client/Main.ts 5:0-47 428:24-33
+
+ERROR in /home/runner/workspace/src/client/graphics/layers/UnitDisplay.ts
+./src/client/graphics/layers/Uni

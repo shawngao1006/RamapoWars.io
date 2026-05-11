@@ -1,0 +1,89 @@
+Implement an advanced AI diplomacy and late-game aggression system for nation bots. Ensure all logic is stable and does not introduce UI or state bugs.
+
+CORE SYSTEM:
+
+1. LATE GAME TRIGGER
+
+* Late game ONLY applies in solo matches.
+* Late game begins when there are 5 or fewer nation bots remaining.
+
+2. LATE GAME BEHAVIOR
+
+* All bots become significantly more aggressive.
+* Bots unlock powerful weapons such as MIRVs or hydrogen bombs (balance usage to avoid spam).
+* Bots prioritize attacking the player and coordinated targets.
+
+3. ALLIANCE SYSTEM
+
+GENERAL RULES:
+
+* Bots can only form alliances with nearby or bordering nations.
+* If a bot EVER becomes aggressive, it is permanently locked out of forming alliances for the rest of the match (even if aggression ends).
+
+NON-LATE GAME ALLIANCE LOGIC:
+
+* First alliance attempt between two bots: 100% success unless they are already aggressive toward each other.
+* Subsequent alliance attempts follow this probability cycle:
+  80% → 60% → 40% → 30% → 20% → 10%
+
+IMPORTANT:
+
+* If ANY single alliance attempt fails, immediately stop the cycle and start a 5-minute cooldown before retrying from the beginning (100%).
+* Do NOT continue through the remaining percentages after a failure.
+
+LATE GAME ALLIANCE LOGIC:
+
+* All bots always accept alliances (100% chance), unless permanently locked out due to aggression.
+* Alliances persist and do not decay.
+* Bots coordinate attacks and launch joint offensives.
+* If a player attacks one nation, all allied nations will always respond (100% assist rate).
+
+4. BETRAYAL SYSTEM
+
+* Betrayals ONLY occur outside of late game.
+* A bot may betray an ally if:
+
+  * The ally is weak
+  * The land is strategically valuable
+* Betrayal immediately breaks the alliance and sets the bot to aggressive, permanently preventing future alliances.
+
+5. DEFENSIVE RESPONSE
+
+* If a nation is attacked:
+
+  * Allied nations may intervene based on alliance rules
+  * In late game, intervention is guaranteed (100%)
+
+6. BOSS BOT BEHAVIOR
+
+* Boss bots are mostly independent.
+* They do NOT form alliances unless explicitly enabled elsewhere.
+* They become more aggressive, especially toward nearby invaded land.
+* They gain slightly faster troop generation than normal bots.
+* Otherwise, their behavior remains unchanged.
+
+7. BALANCING RULES
+
+* Prevent infinite alliance loops
+* Limit high-power weapon usage frequency
+* Ensure late game is difficult but still winnable
+* Favor coordinated AI behavior in late game
+
+---
+
+BUG PREVENTION / IMPORTANT:
+
+Previous implementation attempts caused:
+
+* Duplicate or incorrect nation names
+* Death messages appearing randomly or at incorrect times
+
+To prevent this:
+
+* Do NOT modify or duplicate nation identifiers or naming systems
+* Do NOT interfere with UI display logic
+* Do NOT alter death message triggers or event systems
+* Keep all new logic isolated to AI behavior, diplomacy, and combat decisions only
+* Validate that no duplicate entities or UI artifacts are created
+
+Focus on stability while implementing these features.

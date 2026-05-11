@@ -1,0 +1,69 @@
+{
+  "map": {
+    "height": 1000,
+    "num_land_tiles": 278360,
+    "width": 1875
+  },
+  "mini_map": {
+    "height": 500,
+    "num_land_tiles": 69479,
+    "width": 937
+  },
+  "name": "Chung HQ",
+  "nations": [
+    {
+      "coordinates": [
+        1114,
+        375
+      ],
+      "flag": "kr",
+      "name": "Ms. Chung",
+      "strength": 3
+    },
+    {
+      "coordinates": [
+        1388,
+        482
+      ],
+      "flag": "kp",
+      "name": "Jayden Shin",
+      "strength": 2
+    },
+    {
+      "coordinates": [
+        954,
+        585
+      ],
+      "flag": "de",
+      "name": "James Cunningham",
+      "strength": 2
+    },
+    {
+      "coordinates": [
+        669,
+        699
+      ],
+      "flag": "ie",
+      "name": "Oran Crowe",
+      "strength": 2
+    },
+    {
+      "coordinates": [
+        800,
+        400
+      ],
+      "flag": "us",
+      "name": "Kyle Broddih",
+      "strength": 2
+    },
+    {
+      "coordinates": [
+        1200,
+        700
+      ],
+      "flag": "mx",
+      "name": "Kole Griffin",
+      "strength": 2
+    }
+  ]
+}

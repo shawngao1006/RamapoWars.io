@@ -1,0 +1,63 @@
+modules = ["bash", "nodejs-20", "python-3.11", "web"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+ADMIN_TOKEN = "WARNING_DEV_ADMIN_KEY_DO_NOT_USE_IN_PRODUCTION"
+
+[userenv.development]
+GAME_ENV = "dev"
+
+[userenv.production]
+GAME_ENV = "prod"
+NUM_WORKERS = "4"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 3002
+externalPort = 3002
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[deployment]
+deploymentTarget = "vm"
+run = ["npx", "tsx", "src/server/Server.ts"]
+build = ["npm", "run", "build-prod"]

@@ -1,0 +1,323 @@
+import { LitElement, html } from "lit";
+import { customElement, state } from "lit/decorators.js";
+import { renderDuration, translateText } from "../client/Utils";
+import { GameMapType, GameMode } from "../core/game/Game";
+import { GameID, GameInfo } from "../core/schemas";
+import { generateID } from "../core/Util";
+import { JoinLobbyEvent } from "./Main";
+import { terrainMapFileLoader } from "./TerrainMapFileLoader";
+import { AdProvider } from "./AdProvider";
+
+@customElement("public-lobby")
+export class PublicLobby extends LitElement {
+  @state() private lobbies: GameInfo[] = [];
+  @state() public isLobbyHighlighted = false;
+  @state() private isButtonDebounced = false;
+  @state() private readonly mapImages: Map<GameID, string> = new Map();
+  private lobbiesInterval: number | null = null;
+  private currLobby: GameInfo | null = null;
+  private readonly debounceDelay = 750;
+  private readonly lobbyIDToStart = new Map<GameID, number>();
+
+  createRenderRoot() {
+    return this;
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.fetchAndUpdateLobbies();
+    this.lobbiesInterval = window.setInterval(
+      () => this.fetchAndUpdateLobbies(),
+      1000,
+    );
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    if (this.lobbiesInterval !== null) {
+      clearInterval(this.lobbiesInterval);
+      this.lobbiesInterval = null;
+    }
+  }
+
+  private async fetchAndUpdateLobbies(): Promise<void> {
+    try {
+      this.lobbies = await this.fetchLobbies();
+      this.lobbies.forEach((l) => {
+        // Store the start time on first fetch because endpoint is cached, causing
+        // the time to appear irregular.
+        if (!this.lobbyIDToStart.has(l.gameID)) {
+          const msUntilStart = l.msUntilStart ?? 0;
+          this.lobbyIDToStart.set(l.gameID, msUntilStart + Date.now());
+        }
+
+        // Load map image if not already loaded
+        if (l.gameConfig && !this.mapImages.has(l.gameID)) {
+          this.loadMapImage(l.gameID, l.gameConfig.gameMap);
+        }
+      });
+    } catch (error) {
+      console.error("Error fetching lobbies:", error);
+    }
+  }
+
+  private async loadMapImage(gameID: GameID, gameMap: string) {
+    try {
+      // Convert string to GameMapType enum value
+      const mapType = gameMap as GameMapType;
+      const data = terrainMapFileLoader.getMapData(mapType);
+      this.mapImages.set(gameID, await data.webpPath());
+      this.requestUpdate();
+    } catch (error) {
+      console.error("Failed to load map image:", error);
+    }
+  }
+
+  async fetchLobbies(): Promise<GameInfo[]> {
+    try {
+      const response = await fetch("/api/public_lobbies");
+      if (!response.ok)
+        throw new Error(`HTTP error! status: ${response.status}`);
+      const data = await response.json();
+      return data.lobbies;
+    } catch (error) {
+      console.error("Error fetching lobbies:", error);
+      throw error;
+    }
+  }
+
+  public stop() {
+    if (this.lobbiesInterval !== null) {
+      this.isLobbyHighlighted = false;
+      clearInterval(this.lobbiesInterval);
+      this.lobbiesInterval = null;
+    }
+  }
+
+  render() {
+    if (this.lobbies.length === 0) return html``;
+
+    const lobby = this.lobbies[0];
+    if (!lobby?.gameConfig) {
+      return;
+    }
+    const start = this.lobbyIDToStart.get(lobby.gameID) ?? 0;
+    const timeRemaining = Math.max(0, Math.floor((start - Date.now()) / 1000));
+
+    // Format time to show minutes and seconds
+    const timeDisplay = renderDuration(timeRemaining);
+
+    const teamCount =
+      lobby.gameConfig.gameMode === GameMode.Team
+        ? (lobby.gameConfig.playerTeams ?? 0)
+        : null;
+
+    const mapImageSrc = this.mapImages.get(lobby.gameID);
+
+    if (AdProvider.isMobile) {
+      const buttonClass = `public-lobby-button ${this.isLobbyHighlighted ? "public-lobby-button--highlighted" : ""}`;
+
+      return html`
+        <button
+          @click=${() => this.lobbyClicked(lobby)}
+          ?disabled=${this.isButtonDebounced}
+          class="${buttonClass} lucky-font isolate grid h-[288px] grid-cols-[100%] grid-rows-[100%] place-content-stretch w-full overflow-hidden relative"
+        >
+          ${mapImageSrc
+            ? html`<img
+                src="${mapImageSrc}"
+                alt="${lobby.gameConfig.gameMap}"
+                class="place-self-start col-span-full row-span-full h-full w-full -z-10 object-cover opacity-40"
+                style="mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.8) 100%)"
+              />`
+            : html`<div
+                class="place-self-start col-span-full row-span-full h-full -z-10 bg-gradient-to-br from-slate-800 to-slate-900"
+              ></div>`}
+          <div
+            class="flex flex-col justify-between h-full col-span-full row-span-full p-4 text-left z-10 relative"
+            style="background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.4) 100%)"
+          >
+            <div class="flex flex-col gap-4">
+              <div class="text-[32px] text-white lucky-font">
+                ${translateText("public_lobby.join")}
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="flex gap-2 col-span-2">
+                  <span
+                    class="public-lobby-badge-mode text-lg text-white rounded-lg px-3 py-1.5 shadow-lg"
+                  >
+                    ${translateText(`economy_mode.${(lobby.gameConfig.economyMode ?? "classic").toLowerCase()}`)}
+                  </span>
+                  <span
+                    class="public-lobby-badge-mode text-lg text-white rounded-lg px-3 py-1.5 shadow-lg"
+                  >
+                    ${lobby.gameConfig.gameMode === GameMode.Team
+                      ? typeof teamCount === "string"
+                        ? translateText(`public_lobby.teams_${teamCount}`)
+                        : translateText("public_lobby.teams", {
+                          num: teamCount ?? 0,
+                        })
+                      : translateText("game_mode.ffa")}
+                  </span>
+                </div>
+                <span
+                  class="public-lobby-badge-map text-md text-white rounded-lg px-3 py-1.5 shadow-lg col-span-2"
+                >
+                  ${translateText(
+                    `map.${(lobby.gameConfig.gameMap ?? "").toLowerCase().replace(/\s+/g, "")}`,
+                  )}
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 mt-auto">
+              <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border border-white/30">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                </svg>
+                <span class="text-lg text-white">
+                  ${lobby.numClients} / ${lobby.gameConfig.maxPlayers}
+                </span>
+              </div>
+              <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border border-white/30">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                <span class="text-lg text-white">${timeDisplay}</span>
+              </div>
+            </div>
+          </div>
+        </button>
+      `;
+    }
+
+    return html`
+      <button
+        @click=${() => this.lobbyClicked(lobby)}
+        ?disabled=${this.isButtonDebounced}
+        class="isolate grid h-40 grid-cols-[100%] grid-rows-[100%] place-content-stretch w-full overflow-hidden ${this
+          .isLobbyHighlighted
+          ? document.documentElement.classList.contains("halloween")
+            ? "bg-gradient-to-r from-purple-800 to-purple-700"
+            : "bg-gradient-to-r from-green-600 to-green-500"
+          : document.documentElement.classList.contains("halloween")
+            ? "bg-gradient-to-r from-orange-700 to-orange-600"
+            : "bg-gradient-to-r from-violet-600 to-violet-500"} text-white font-medium rounded-xl transition-opacity duration-200 hover:opacity-90 ${this
+          .isButtonDebounced
+          ? "opacity-70 cursor-not-allowed"
+          : ""}"
+      >
+        ${mapImageSrc
+          ? html`<img
+              src="${mapImageSrc}"
+              alt="${lobby.gameConfig.gameMap}"
+              class="place-self-start col-span-full row-span-full h-full -z-10"
+              style="mask-image: linear-gradient(to left, transparent, #fff)"
+            />`
+          : html`<div
+              class="place-self-start col-span-full row-span-full h-full -z-10 bg-gray-300"
+            ></div>`}
+        <div
+          class="flex flex-col justify-between h-full col-span-full row-span-full p-4 md:p-6 text-right z-0"
+        >
+          <div>
+            <div class="text-lg md:text-2xl font-semibold">
+              ${translateText("public_lobby.join")}
+            </div>
+            <div class="text-md font-medium ${document.documentElement.classList.contains("halloween")
+              ? "text-orange-200"
+              : "text-violet-100"}">
+              <span
+                class="text-sm ${this.isLobbyHighlighted
+                  ? document.documentElement.classList.contains("halloween")
+                    ? "text-purple-800"
+                    : "text-green-600"
+                  : document.documentElement.classList.contains("halloween")
+                    ? "text-orange-700"
+                    : "text-violet-600"} bg-white rounded-sm px-1 mr-1"
+              >
+                ${translateText(`economy_mode.${(lobby.gameConfig.economyMode ?? "classic").toLowerCase()}`)}
+              </span>
+              <span
+                class="text-sm ${this.isLobbyHighlighted
+                  ? document.documentElement.classList.contains("halloween")
+                    ? "text-purple-800"
+                    : "text-green-600"
+                  : document.documentElement.classList.contains("halloween")
+                    ? "text-orange-700"
+                    : "text-violet-600"} bg-white rounded-sm px-1"
+              >
+                ${lobby.gameConfig.gameMode === GameMode.Team
+                  ? typeof teamCount === "string"
+                    ? translateText(`public_lobby.teams_${teamCount}`)
+                    : translateText("public_lobby.teams", {
+                      num: teamCount ?? 0,
+                    })
+                  : translateText("game_mode.ffa")}</span
+              >
+              <span
+                >${translateText(
+                  `map.${lobby.gameConfig.gameMap.toLowerCase().replace(/\s+/g, "")}`,
+                )}</span
+              >
+            </div>
+          </div>
+
+          <div>
+            <div class="text-md font-medium ${document.documentElement.classList.contains("halloween")
+              ? "text-orange-200"
+              : "text-violet-100"}">
+              ${lobby.numClients} / ${lobby.gameConfig.maxPlayers}
+            </div>
+            <div class="text-md font-medium ${document.documentElement.classList.contains("halloween")
+              ? "text-orange-200"
+              : "text-violet-100"}">${timeDisplay}</div>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
+  leaveLobby() {
+    this.isLobbyHighlighted = false;
+    this.currLobby = null;
+  }
+
+  private lobbyClicked(lobby: GameInfo) {
+    if (this.isButtonDebounced) {
+      return;
+    }
+
+    // Set debounce state
+    this.isButtonDebounced = true;
+
+    // Reset debounce after delay
+    setTimeout(() => {
+      this.isButtonDebounced = false;
+    }, this.debounceDelay);
+
+    if (this.currLobby === null) {
+      this.isLobbyHighlighted = true;
+      this.currLobby = lobby;
+      this.dispatchEvent(
+        new CustomEvent("join-lobby", {
+          detail: {
+            gameID: lobby.gameID,
+            clientID: generateID(),
+          } as JoinLobbyEvent,
+          bubbles: true,
+          composed: true,
+        }),
+      );
+    } else {
+      this.dispatchEvent(
+        new CustomEvent("leave-lobby", {
+          detail: { lobby: this.currLobby },
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      this.leaveLobby();
+    }
+  }
+}

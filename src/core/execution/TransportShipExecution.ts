@@ -1,0 +1,251 @@
+import {
+  Execution,
+  Game,
+  MessageType,
+  Player,
+  PlayerID,
+  TerraNullius,
+  Unit,
+  UnitType,
+} from "../game/Game";
+import { AttackExecution } from "./AttackExecution";
+import { PathFindResultType } from "../pathfinding/AStar";
+import { PathFinder } from "../pathfinding/PathFinding";
+import { TileRef } from "../game/GameMap";
+import { targetTransportTile } from "../game/TransportShipUtils";
+
+function isEffectiveShore(mg: Game, tile: TileRef): boolean {
+  return (
+    mg.isShore(tile) ||
+    (mg.isLand(tile) && mg.neighbors(tile).some((n) => mg.hasWaterNuke(n)))
+  );
+}
+
+export class TransportShipExecution implements Execution {
+  private lastMove: number | undefined;
+
+  // TODO: make this configurable
+  private readonly ticksPerMove = 1;
+
+  private active = true;
+
+  private mg: Game | undefined;
+  private target: Player | TerraNullius | undefined;
+
+  // TODO make private
+  public path: TileRef[] | undefined;
+  private dst: TileRef | null = null;
+
+  private boat: Unit | undefined;
+
+  private pathFinder: PathFinder | undefined;
+
+  constructor(
+    private readonly attacker: Player,
+    private readonly targetID: PlayerID | null,
+    private readonly ref: TileRef,
+    private startTroops: number,
+    private src: TileRef | null,
+  ) {}
+
+  activeDuringSpawnPhase(): boolean {
+    return false;
+  }
+
+  init(mg: Game, ticks: number) {
+    if (this.targetID !== null && !mg.hasPlayer(this.targetID)) {
+      console.warn(`TransportShipExecution: target ${this.targetID} not found`);
+      this.active = false;
+      return;
+    }
+    if (!mg.isValidRef(this.ref)) {
+      console.warn(`TransportShipExecution: ref ${this.ref} not valid`);
+      this.active = false;
+      return;
+    }
+    if (this.src !== null && !mg.isValidRef(this.src)) {
+      console.warn(`TransportShipExecution: src ${this.src} not valid`);
+      this.active = false;
+      return;
+    }
+
+    this.lastMove = ticks;
+    this.mg = mg;
+    this.pathFinder = PathFinder.Mini(mg, 30_000, true, 500);
+
+    if (
+      this.attacker.unitCount(UnitType.TransportShip) >=
+      mg.config().boatMaxNumber()
+    ) {
+      mg.displayMessage(
+        `No boats available, max ${mg.config().boatMaxNumber()}`,
+        MessageType.ATTACK_FAILED,
+        this.attacker.id(),
+      );
+      this.active = false;
+      return;
+    }
+
+    if (
+      this.targetID === null ||
+      this.targetID === this.mg.terraNullius().id()
+    ) {
+      this.target = mg.terraNullius();
+    } else {
+      this.target = mg.player(this.targetID);
+    }
+
+    this.startTroops ??= this.mg
+      .config()
+      .boatAttackAmount(this.attacker, this.target);
+
+    this.startTroops = Math.min(this.startTroops, this.attacker.troops());
+
+    this.dst = targetTransportTile(this.mg, this.ref);
+    if (this.dst === null) {
+      console.warn(
+        `${this.attacker} cannot send ship to ${this.target}, cannot find attack tile`,
+      );
+      this.active = false;
+      return;
+    }
+
+    const closestTileSrc = this.attacker.canBuild(
+      UnitType.TransportShip,
+      this.dst,
+    );
+    if (closestTileSrc === false) {
+      console.warn("can't build transport ship");
+      this.active = false;
+      return;
+    }
+
+    if (this.src === null) {
+      // Only update the src if it's not already set
+      // because we assume that the src is set to the best spawn tile
+      this.src = closestTileSrc;
+    } else {
+      if (
+        this.mg.owner(this.src) !== this.attacker ||
+        !isEffectiveShore(this.mg, this.src)
+      ) {
+        console.warn(
+          `src is not a shore tile or not owned by: ${this.attacker.name()}`,
+        );
+        this.src = closestTileSrc;
+      }
+    }
+
+    this.boat = this.attacker.buildUnit(UnitType.TransportShip, this.src, {
+      troops: this.startTroops,
+    });
+    this.boat.setTargetTile(this.dst);
+
+    // Notify the target player about the incoming naval invasion
+    if (this.targetID && this.targetID !== mg.terraNullius().id()) {
+      mg.displayIncomingUnit(
+        this.boat.id(),
+        // TODO TranslateText
+        `Naval invasion incoming from ${this.attacker.displayName()}`,
+        MessageType.NAVAL_INVASION_INBOUND,
+        this.targetID,
+      );
+    }
+
+    // Record stats
+    this.mg
+      .stats()
+      .boatSendTroops(this.attacker, this.target, this.boat.troops());
+  }
+
+  tick(ticks: number) {
+    if (this.dst === null) {
+      this.active = false;
+      return;
+    }
+    if (!this.active) {
+      return;
+    }
+    if (this.boat === undefined) throw new Error("Not initialized");
+    if (this.lastMove === undefined) throw new Error("Not initialized");
+    if (this.mg === undefined) throw new Error("Not initialized");
+    if (this.target === undefined) throw new Error("Not initialized");
+    if (this.pathFinder === undefined) throw new Error("Not initialized");
+    if (!this.boat.isActive()) {
+      this.active = false;
+      return;
+    }
+    if (ticks - this.lastMove < this.ticksPerMove) {
+      return;
+    }
+    this.lastMove = ticks;
+
+    if (this.boat.retreating()) {
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      this.dst = this.src!; // src is guaranteed to be set at this point
+    }
+
+    const result = this.pathFinder.nextTile(this.boat.tile(), this.dst);
+    switch (result.type) {
+      case PathFindResultType.Completed:
+        if (this.mg.owner(this.dst) === this.attacker) {
+          this.attacker.addTroops(this.boat.troops());
+          this.boat.delete(false);
+          this.active = false;
+
+          // Record stats
+          this.mg
+            .stats()
+            .boatArriveTroops(this.attacker, this.target, this.boat.troops());
+          return;
+        }
+        this.attacker.conquer(this.dst);
+        if (this.target.isPlayer() && this.attacker.isFriendly(this.target)) {
+          this.attacker.addTroops(this.boat.troops());
+        } else {
+          this.mg.addExecution(
+            new AttackExecution(
+              this.boat.troops(),
+              this.attacker,
+              this.targetID,
+              this.dst,
+              false,
+            ),
+          );
+        }
+        this.boat.delete(false);
+        this.active = false;
+
+        // Record stats
+        this.mg
+          .stats()
+          .boatArriveTroops(this.attacker, this.target, this.boat.troops());
+        return;
+      case PathFindResultType.NextTile:
+        this.boat.move(result.node);
+        if (this.mg.isCalmBelt(this.boat.tile())) {
+          this.boat.delete(false);
+          this.active = false;
+          return;
+        }
+        break;
+      case PathFindResultType.Pending:
+        break;
+      case PathFindResultType.PathNotFound:
+        // TODO: add to poisoned port list
+        console.warn("path not found to dst");
+        this.attacker.addTroops(this.boat.troops());
+        this.boat.delete(false);
+        this.active = false;
+        return;
+    }
+  }
+
+  owner(): Player {
+    return this.attacker;
+  }
+
+  isActive(): boolean {
+    return this.active;
+  }
+}

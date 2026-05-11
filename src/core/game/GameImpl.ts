@@ -1,0 +1,956 @@
+/* eslint-disable max-lines */
+import { AllPlayersStats, ClientID, Winner } from "../Schemas";
+import {
+  Alliance,
+  AllianceRequest,
+  Cell,
+  ColoredTeams,
+  Duos,
+  EmojiMessage,
+  Execution,
+  Game,
+  GameMode,
+  GameUpdates,
+  MessageType,
+  MutableAlliance,
+  Nation,
+  Player,
+  PlayerID,
+  PlayerInfo,
+  PlayerType,
+  Quads,
+  Team,
+  TerraNullius,
+  TerrainType,
+  Trios,
+  Unit,
+  UnitInfo,
+  UnitType,
+} from "./Game";
+import { GameMap, TileRef, TileUpdate } from "./GameMap";
+import { GameUpdate, GameUpdateType } from "./GameUpdates";
+import { UnitGrid, UnitPredicate } from "./UnitGrid";
+import { AllianceImpl } from "./AllianceImpl";
+import { AllianceRequestImpl } from "./AllianceRequestImpl";
+import { Config } from "../configuration/Config";
+import { PlayerImpl } from "./PlayerImpl";
+import { RailNetwork } from "./RailNetwork";
+import { Stats } from "./Stats";
+import { StatsImpl } from "./StatsImpl";
+import { TerraNulliusImpl } from "./TerraNulliusImpl";
+import { assignTeams } from "./TeamAssignment";
+import { createRailNetwork } from "./RailNetworkImpl";
+import { renderNumber } from "../../client/Utils";
+import { simpleHash } from "../Util";
+
+export function createGame(
+  humans: PlayerInfo[],
+  nations: Nation[],
+  gameMap: GameMap,
+  miniGameMap: GameMap,
+  config: Config,
+): Game {
+  const stats = new StatsImpl();
+  return new GameImpl(humans, nations, gameMap, miniGameMap, config, stats);
+}
+
+export type CellString = string;
+
+export class GameImpl implements Game {
+  private _ticks = 0;
+
+  private unInitExecs: Execution[] = [];
+
+  _players: Map<PlayerID, PlayerImpl> = new Map<PlayerID, PlayerImpl>();
+  _playersBySmallID: Player[] = [];
+
+  private execs: Execution[] = [];
+  private readonly _width: number;
+  private readonly _height: number;
+  _terraNullius: TerraNulliusImpl;
+
+  allianceRequests: AllianceRequestImpl[] = [];
+  alliances_: AllianceImpl[] = [];
+
+  private nextPlayerID = 1;
+  private _nextUnitID = 1;
+
+  private updates: GameUpdates = createGameUpdatesMap();
+  private readonly unitGrid: UnitGrid;
+
+  private playerTeams: Team[] = [];
+  private readonly botTeam: Team = ColoredTeams.Bot;
+  private readonly _railNetwork: RailNetwork = createRailNetwork(this);
+  private readonly _possessOverrides: Map<ClientID, PlayerID> = new Map();
+
+  // Used to assign unique IDs to each new alliance
+  private nextAllianceID = 0;
+
+  constructor(
+    private readonly _humans: PlayerInfo[],
+    private readonly _nations: Nation[],
+    private readonly _map: GameMap,
+    private readonly miniGameMap: GameMap,
+    private readonly _config: Config,
+    private readonly _stats: Stats,
+  ) {
+    this._terraNullius = new TerraNulliusImpl();
+    this._width = _map.width();
+    this._height = _map.height();
+    this.unitGrid = new UnitGrid(this._map);
+
+    if (_config.gameConfig().gameMode === GameMode.Team) {
+      this.populateTeams();
+    }
+    this.addPlayers();
+  }
+
+  private populateTeams() {
+    let numPlayerTeams = this._config.playerTeams();
+    if (typeof numPlayerTeams !== "number") {
+      const players = this._humans.length + this._nations.length;
+      switch (numPlayerTeams) {
+        case Duos:
+          numPlayerTeams = Math.ceil(players / 2);
+          break;
+        case Trios:
+          numPlayerTeams = Math.ceil(players / 3);
+          break;
+        case Quads:
+          numPlayerTeams = Math.ceil(players / 4);
+          break;
+        default:
+          throw new Error(`Unknown TeamCountConfig ${numPlayerTeams}`);
+      }
+    }
+    if (numPlayerTeams < 2) {
+      console.warn(`Too few teams: ${numPlayerTeams}, defaulting to 2`);
+      numPlayerTeams = 2;
+    }
+    if (numPlayerTeams < 8) {
+      this.playerTeams.push(ColoredTeams.Red);
+      this.playerTeams.push(ColoredTeams.Blue);
+      if (numPlayerTeams >= 3) this.playerTeams.push(ColoredTeams.Yellow);
+      if (numPlayerTeams >= 4) this.playerTeams.push(ColoredTeams.Green);
+      if (numPlayerTeams >= 5) this.playerTeams.push(ColoredTeams.Purple);
+      if (numPlayerTeams >= 6) this.playerTeams.push(ColoredTeams.Orange);
+      if (numPlayerTeams >= 7) this.playerTeams.push(ColoredTeams.Teal);
+    } else {
+      this.playerTeams = [];
+      for (let i = 1; i <= numPlayerTeams; i++) {
+        this.playerTeams.push(`Team ${i}`);
+      }
+    }
+  }
+
+  private addPlayers() {
+    if (this.config().gameConfig().gameMode !== GameMode.Team) {
+      this._humans.forEach((p) => this.addPlayer(p));
+      this._nations.forEach((n) => this.addPlayer(n.playerInfo));
+      return;
+    }
+    const allPlayers = [
+      ...this._humans,
+      ...this._nations.map((n) => n.playerInfo),
+    ];
+    const playerToTeam = assignTeams(allPlayers, this.playerTeams);
+    for (const [playerInfo, team] of playerToTeam.entries()) {
+      if (team === "kicked") {
+        console.warn(`Player ${playerInfo.name} was kicked from team`);
+        continue;
+      }
+      this.addPlayer(playerInfo, team);
+    }
+  }
+
+  isOnEdgeOfMap(ref: TileRef): boolean {
+    return this._map.isOnEdgeOfMap(ref);
+  }
+
+  owner(ref: TileRef): Player | TerraNullius {
+    return this.playerBySmallID(this.ownerID(ref));
+  }
+
+  alliances(): MutableAlliance[] {
+    return this.alliances_;
+  }
+
+  playerBySmallID(id: number): Player | TerraNullius {
+    if (id === 0) {
+      return this.terraNullius();
+    }
+    return this._playersBySmallID[id - 1];
+  }
+  map(): GameMap {
+    return this._map;
+  }
+  miniMap(): GameMap {
+    return this.miniGameMap;
+  }
+
+  addUpdate(update: GameUpdate) {
+    (this.updates[update.type] as GameUpdate[]).push(update);
+  }
+
+  nextUnitID(): number {
+    const old = this._nextUnitID;
+    this._nextUnitID++;
+    return old;
+  }
+
+  setFallout(tile: TileRef, value: boolean) {
+    if (value && this.hasOwner(tile)) {
+      throw Error(`cannot set fallout, tile ${tile} has owner`);
+    }
+    if (this._map.hasFallout(tile)) {
+      return;
+    }
+    this._map.setFallout(tile, value);
+    this.addUpdate({
+      type: GameUpdateType.Tile,
+      update: this.toTileUpdate(tile),
+    });
+  }
+
+  units(...types: UnitType[]): Unit[] {
+    return Array.from(this._players.values()).flatMap((p) => p.units(...types));
+  }
+
+  unitCount(type: UnitType): number {
+    let total = 0;
+    for (const player of this._players.values()) {
+      total += player.unitCount(type);
+    }
+    return total;
+  }
+
+  unitInfo(type: UnitType): UnitInfo {
+    return this.config().unitInfo(type);
+  }
+
+  nations(): Nation[] {
+    return this._nations;
+  }
+
+  createAllianceRequest(
+    requestor: Player,
+    recipient: Player,
+  ): AllianceRequest | null {
+    if (requestor.isAlliedWith(recipient)) {
+      console.log("cannot request alliance, already allied");
+      return null;
+    }
+    if (
+      recipient
+        .incomingAllianceRequests()
+        .find((ar) => ar.requestor() === requestor) !== undefined
+    ) {
+      console.log(`duplicate alliance request from ${requestor.name()}`);
+      return null;
+    }
+    const correspondingReq = requestor
+      .incomingAllianceRequests()
+      .find((ar) => ar.requestor() === recipient);
+    if (correspondingReq !== undefined) {
+      console.log("got corresponding alliance requests, accepting");
+      correspondingReq.accept();
+      return null;
+    }
+    const ar = new AllianceRequestImpl(requestor, recipient, this._ticks, this);
+    this.allianceRequests.push(ar);
+    this.addUpdate(ar.toUpdate());
+    return ar;
+  }
+
+  acceptAllianceRequest(request: AllianceRequestImpl) {
+    this.allianceRequests = this.allianceRequests.filter(
+      (ar) => ar !== request,
+    );
+
+    const requestor = request.requestor();
+    const recipient = request.recipient();
+
+    const existing = requestor.allianceWith(recipient);
+    if (existing) {
+      throw new Error(
+        `cannot accept alliance request, already allied with ${recipient.name()}`,
+      );
+    }
+
+    // Create and register the new alliance
+    const alliance = new AllianceImpl(
+      this,
+      requestor as PlayerImpl,
+      recipient as PlayerImpl,
+      this._ticks,
+      this.nextAllianceID++,
+    );
+    this.alliances_.push(alliance);
+    (request.requestor() as PlayerImpl).pastOutgoingAllianceRequests.push(
+      request,
+    );
+
+    // Automatically remove embargoes only if they were automatically created
+    if (requestor.hasEmbargoAgainst(recipient))
+      requestor.endTemporaryEmbargo(recipient);
+    if (recipient.hasEmbargoAgainst(requestor))
+      recipient.endTemporaryEmbargo(requestor);
+
+    this.addUpdate({
+      accepted: true,
+      request: request.toUpdate(),
+      type: GameUpdateType.AllianceRequestReply,
+    });
+  }
+
+  rejectAllianceRequest(request: AllianceRequestImpl) {
+    this.allianceRequests = this.allianceRequests.filter(
+      (ar) => ar !== request,
+    );
+    (request.requestor() as PlayerImpl).pastOutgoingAllianceRequests.push(
+      request,
+    );
+    this.addUpdate({
+      accepted: false,
+      request: request.toUpdate(),
+      type: GameUpdateType.AllianceRequestReply,
+    });
+  }
+
+  hasPlayer(id: PlayerID): boolean {
+    return this._players.has(id);
+  }
+  config(): Config {
+    return this._config;
+  }
+
+  inSpawnPhase(): boolean {
+    return this._ticks <= this.config().numSpawnPhaseTurns();
+  }
+
+  ticks(): number {
+    return this._ticks;
+  }
+
+  executeNextTick(): GameUpdates {
+    this.updates = createGameUpdatesMap();
+    this.execs.forEach((e) => {
+      if (
+        (!this.inSpawnPhase() || e.activeDuringSpawnPhase()) &&
+        e.isActive()
+      ) {
+        e.tick(this._ticks);
+      }
+    });
+    const toInit = this.unInitExecs;
+    this.unInitExecs = [];
+    const inited: Execution[] = [];
+    const unInited: Execution[] = [];
+    toInit.forEach((e) => {
+      if (!this.inSpawnPhase() || e.activeDuringSpawnPhase()) {
+        e.init(this, this._ticks);
+        inited.push(e);
+      } else {
+        unInited.push(e);
+      }
+    });
+
+    this.removeInactiveExecutions();
+
+    this.execs.push(...inited);
+    this.unInitExecs = [...this.unInitExecs, ...unInited];
+    for (const player of this._players.values()) {
+      // Players change each to so always add them
+      this.addUpdate(player.toUpdate());
+    }
+    if (this.ticks() % 10 === 0) {
+      this.addUpdate({
+        hash: this.hash(),
+        tick: this.ticks(),
+        type: GameUpdateType.Hash,
+      });
+    }
+    this._ticks++;
+    return this.updates;
+  }
+
+  private hash(): number {
+    let hash = 1;
+    this._players.forEach((p) => {
+      hash += p.hash();
+    });
+    return hash;
+  }
+
+  terraNullius(): TerraNullius {
+    return this._terraNullius;
+  }
+
+  removeInactiveExecutions(): void {
+    const activeExecs: Execution[] = [];
+    for (const exec of this.execs) {
+      if (this.inSpawnPhase()) {
+        if (exec.activeDuringSpawnPhase()) {
+          if (exec.isActive()) {
+            activeExecs.push(exec);
+          }
+        } else {
+          activeExecs.push(exec);
+        }
+      } else {
+        if (exec.isActive()) {
+          activeExecs.push(exec);
+        }
+      }
+    }
+    this.execs = activeExecs;
+  }
+
+  players(): Player[] {
+    return Array.from(this._players.values()).filter((p) => p.isAlive());
+  }
+
+  allPlayers(): Player[] {
+    return Array.from(this._players.values());
+  }
+
+  executions(): Execution[] {
+    return [...this.execs, ...this.unInitExecs];
+  }
+
+  addExecution(...exec: Execution[]) {
+    this.unInitExecs.push(...exec);
+  }
+
+  removeExecution(exec: Execution) {
+    this.execs = this.execs.filter((execution) => execution !== exec);
+    this.unInitExecs = this.unInitExecs.filter(
+      (execution) => execution !== exec,
+    );
+  }
+
+  playerView(id: PlayerID): Player {
+    return this.player(id);
+  }
+
+  addPlayer(playerInfo: PlayerInfo, team: Team | null = null): Player {
+    const player = new PlayerImpl(
+      this,
+      this.nextPlayerID,
+      playerInfo,
+      this.config().startManpower(playerInfo),
+      team ?? this.maybeAssignTeam(playerInfo),
+    );
+    this._playersBySmallID.push(player);
+    this.nextPlayerID++;
+    this._players.set(playerInfo.id, player);
+    return player;
+  }
+
+  private maybeAssignTeam(player: PlayerInfo): Team | null {
+    if (this._config.gameConfig().gameMode !== GameMode.Team) {
+      return null;
+    }
+    if (player.playerType === PlayerType.Bot) {
+      return this.botTeam;
+    }
+    const rand = simpleHash(player.id);
+    return this.playerTeams[rand % this.playerTeams.length];
+  }
+
+  player(id: PlayerID): Player {
+    const player = this._players.get(id);
+    if (player === undefined) {
+      throw new Error(`Player with id ${id} not found`);
+    }
+    return player;
+  }
+
+  setPossessOverride(clientID: ClientID, playerID: PlayerID): void {
+    this._possessOverrides.set(clientID, playerID);
+  }
+
+  isPossessed(playerID: PlayerID): boolean {
+    for (const pid of this._possessOverrides.values()) {
+      if (pid === playerID) return true;
+    }
+    return false;
+  }
+
+  playerByClientID(id: ClientID): Player | null {
+    const possessedID = this._possessOverrides.get(id);
+    if (possessedID !== undefined) {
+      return this._players.get(possessedID) ?? null;
+    }
+    for (const [, player] of this._players) {
+      if (player.clientID() === id) {
+        return player;
+      }
+    }
+    return null;
+  }
+
+  isOnMap(cell: Cell): boolean {
+    return (
+      cell.x >= 0 &&
+      cell.x < this._width &&
+      cell.y >= 0 &&
+      cell.y < this._height
+    );
+  }
+
+  neighborsWithDiag(tile: TileRef): TileRef[] {
+    const x = this.x(tile);
+    const y = this.y(tile);
+    const ns: TileRef[] = [];
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        if (dx === 0 && dy === 0) continue; // Skip the center tile
+        const newX = x + dx;
+        const newY = y + dy;
+        if (
+          newX >= 0 &&
+          newX < this._width &&
+          newY >= 0 &&
+          newY < this._height
+        ) {
+          ns.push(this._map.ref(newX, newY));
+        }
+      }
+    }
+    return ns;
+  }
+
+  conquer(owner: PlayerImpl, tile: TileRef): void {
+    if (!this.isLand(tile)) {
+      throw Error("cannot conquer water");
+    }
+    if (this.hasWaterNuke(tile)) {
+      return; // water-nuked tiles cannot be conquered — silently skip
+    }
+    const previousOwner = this.owner(tile) as TerraNullius | PlayerImpl;
+    if (previousOwner.isPlayer()) {
+      previousOwner._lastTileChange = this._ticks;
+      previousOwner._tiles.delete(tile);
+      previousOwner._borderTiles.delete(tile);
+    }
+    this._map.setOwnerID(tile, owner.smallID());
+    owner._tiles.add(tile);
+    owner._lastTileChange = this._ticks;
+    this.updateBorders(tile);
+    this._map.setFallout(tile, false);
+    this.addUpdate({
+      type: GameUpdateType.Tile,
+      update: this.toTileUpdate(tile),
+    });
+  }
+
+  relinquish(tile: TileRef) {
+    if (!this.hasOwner(tile)) {
+      throw new Error("Cannot relinquish tile because it is unowned");
+    }
+    if (this.isWater(tile)) {
+      throw new Error("Cannot relinquish water");
+    }
+
+    const previousOwner = this.owner(tile) as PlayerImpl;
+    previousOwner._lastTileChange = this._ticks;
+    previousOwner._tiles.delete(tile);
+    previousOwner._borderTiles.delete(tile);
+
+    this._map.setOwnerID(tile, 0);
+    this.updateBorders(tile);
+    this.addUpdate({
+      type: GameUpdateType.Tile,
+      update: this.toTileUpdate(tile),
+    });
+  }
+
+  private updateBorders(tile: TileRef) {
+    const tiles: TileRef[] = [];
+    tiles.push(tile);
+    this.neighbors(tile).forEach((t) => tiles.push(t));
+
+    for (const t of tiles) {
+      if (!this.hasOwner(t)) {
+        continue;
+      }
+      if (this.calcIsBorder(t)) {
+        (this.owner(t) as PlayerImpl)._borderTiles.add(t);
+      } else {
+        (this.owner(t) as PlayerImpl)._borderTiles.delete(t);
+      }
+    }
+  }
+
+  private calcIsBorder(tile: TileRef): boolean {
+    if (!this.hasOwner(tile)) {
+      return false;
+    }
+    for (const neighbor of this.neighbors(tile)) {
+      const bordersEnemy = this.owner(tile) !== this.owner(neighbor);
+      if (bordersEnemy) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  target(targeter: Player, target: Player) {
+    this.addUpdate({
+      playerID: targeter.smallID(),
+      targetID: target.smallID(),
+      type: GameUpdateType.TargetPlayer,
+    });
+  }
+
+  public breakAlliance(breaker: Player, alliance: Alliance) {
+    let other: Player;
+    if (alliance.requestor() === breaker) {
+      other = alliance.recipient();
+    } else {
+      other = alliance.requestor();
+    }
+    if (!breaker.isAlliedWith(other)) {
+      throw new Error(
+        `${breaker} not allied with ${other}, cannot break alliance`,
+      );
+    }
+    if (!other.isTraitor() && !other.isDisconnected()) {
+      breaker.markTraitor();
+    }
+
+    const breakerSet = new Set(breaker.alliances());
+    const alliances = other.alliances().filter((a) => breakerSet.has(a));
+    if (alliances.length !== 1) {
+      throw new Error(
+        `must have exactly one alliance, have ${alliances.length}`,
+      );
+    }
+    this.alliances_ = this.alliances_.filter((a) => a !== alliances[0]);
+    this.addUpdate({
+      betrayedID: other.smallID(),
+      traitorID: breaker.smallID(),
+      type: GameUpdateType.BrokeAlliance,
+    });
+  }
+
+  public expireAlliance(alliance: Alliance) {
+    const p1Set = new Set(alliance.recipient().alliances());
+    const alliances = alliance
+      .requestor()
+      .alliances()
+      .filter((a) => p1Set.has(a));
+    if (alliances.length !== 1) {
+      throw new Error(
+        `cannot expire alliance: must have exactly one alliance, have ${alliances.length}`,
+      );
+    }
+    this.alliances_ = this.alliances_.filter((a) => a !== alliances[0]);
+    this.addUpdate({
+      player1ID: alliance.requestor().smallID(),
+      player2ID: alliance.recipient().smallID(),
+      type: GameUpdateType.AllianceExpired,
+    });
+  }
+
+  sendEmojiUpdate(msg: EmojiMessage): void {
+    this.addUpdate({
+      emoji: msg,
+      type: GameUpdateType.Emoji,
+    });
+  }
+
+  setWinner(winner: Player | Team, allPlayersStats: AllPlayersStats): void {
+    this.addUpdate({
+      allPlayersStats,
+      type: GameUpdateType.Win,
+      winner: this.makeWinner(winner),
+    });
+  }
+
+  private makeWinner(winner: string | Player): Winner | undefined {
+    if (typeof winner === "string") {
+      return [
+        "team",
+        winner,
+        ...this.players()
+          .filter((p) => p.team() === winner)
+          .map((p) => p.clientID())
+          .filter((id): id is ClientID => id !== null),
+      ];
+    } else {
+      const clientId = winner.clientID();
+      if (clientId === null) return;
+      return [
+        "player",
+        clientId,
+        // TODO: Assists (vote for peace)
+      ];
+    }
+  }
+
+  teams(): Team[] {
+    if (this._config.gameConfig().gameMode !== GameMode.Team) {
+      return [];
+    }
+    return [this.botTeam, ...this.playerTeams];
+  }
+
+  displayMessage(
+    message: string,
+    type: MessageType,
+    playerID: PlayerID | null,
+    goldAmount?: bigint,
+    params?: Record<string, string | number>,
+  ): void {
+    let id: number | null = null;
+    if (playerID !== null) {
+      id = this.player(playerID).smallID();
+    }
+    this.addUpdate({
+      goldAmount,
+      message,
+      messageType: type,
+      params,
+      playerID: id,
+      type: GameUpdateType.DisplayEvent,
+    });
+  }
+
+  displayChat(
+    message: string,
+    category: string,
+    target: PlayerID | undefined,
+    playerID: PlayerID | null,
+    isFrom: boolean,
+    recipient: string,
+  ): void {
+    let id: number | null = null;
+    if (playerID !== null) {
+      id = this.player(playerID).smallID();
+    }
+    this.addUpdate({
+      category,
+      isFrom,
+      key: message,
+      playerID: id,
+      recipient,
+      target,
+      type: GameUpdateType.DisplayChatEvent,
+    });
+  }
+
+  displayIncomingUnit(
+    unitID: number,
+    message: string,
+    type: MessageType,
+    playerID: PlayerID,
+  ): void {
+    const id = this.player(playerID).smallID();
+
+    this.addUpdate({
+      message,
+      messageType: type,
+      playerID: id,
+      type: GameUpdateType.UnitIncoming,
+      unitID,
+    });
+  }
+
+  addUnit(u: Unit) {
+    this.unitGrid.addUnit(u);
+  }
+  removeUnit(u: Unit) {
+    this.unitGrid.removeUnit(u);
+    if (u.hasTrainStation()) {
+      this._railNetwork.removeStation(u);
+    }
+  }
+  updateUnitTile(u: Unit) {
+    this.unitGrid.updateUnitCell(u);
+  }
+
+  hasUnitNearby(
+    tile: TileRef,
+    searchRange: number,
+    type: UnitType,
+    playerId?: PlayerID,
+  ) {
+    return this.unitGrid.hasUnitNearby(tile, searchRange, type, playerId);
+  }
+
+  nearbyUnits(
+    tile: TileRef,
+    searchRange: number,
+    types: UnitType | UnitType[],
+    predicate?: UnitPredicate,
+  ): Array<{ unit: Unit; distSquared: number }> {
+    return this.unitGrid.nearbyUnits(
+      tile,
+      searchRange,
+      types,
+      predicate,
+    ) as Array<{
+      unit: Unit;
+      distSquared: number;
+    }>;
+  }
+
+  ref(x: number, y: number): TileRef {
+    return this._map.ref(x, y);
+  }
+  isValidRef(ref: TileRef): boolean {
+    return this._map.isValidRef(ref);
+  }
+  x(ref: TileRef): number {
+    return this._map.x(ref);
+  }
+  y(ref: TileRef): number {
+    return this._map.y(ref);
+  }
+  cell(ref: TileRef): Cell {
+    return this._map.cell(ref);
+  }
+  width(): number {
+    return this._map.width();
+  }
+  height(): number {
+    return this._map.height();
+  }
+  wrapsHorizontally(): boolean {
+    return this._map.wrapsHorizontally();
+  }
+  numLandTiles(): number {
+    return this._map.numLandTiles();
+  }
+  isValidCoord(x: number, y: number): boolean {
+    return this._map.isValidCoord(x, y);
+  }
+  isLand(ref: TileRef): boolean {
+    return this._map.isLand(ref);
+  }
+  isOceanShore(ref: TileRef): boolean {
+    return this._map.isOceanShore(ref);
+  }
+  isOcean(ref: TileRef): boolean {
+    return this._map.isOcean(ref);
+  }
+  isShoreline(ref: TileRef): boolean {
+    return this._map.isShoreline(ref);
+  }
+  magnitude(ref: TileRef): number {
+    return this._map.magnitude(ref);
+  }
+  ownerID(ref: TileRef): number {
+    return this._map.ownerID(ref);
+  }
+  hasOwner(ref: TileRef): boolean {
+    return this._map.hasOwner(ref);
+  }
+  setOwnerID(ref: TileRef, playerId: number): void {
+    return this._map.setOwnerID(ref, playerId);
+  }
+  hasWaterNuke(ref: TileRef): boolean {
+    return this._map.hasWaterNuke(ref);
+  }
+
+  setWaterNuke(ref: TileRef, value: boolean): void {
+    this._map.setWaterNuke(ref, value);
+    this.addUpdate({
+      type: GameUpdateType.Tile,
+      update: this.toTileUpdate(ref),
+    });
+  }
+
+  hasFallout(ref: TileRef): boolean {
+    return this._map.hasFallout(ref);
+  }
+  isBorder(ref: TileRef): boolean {
+    return this._map.isBorder(ref);
+  }
+  neighbors(ref: TileRef): TileRef[] {
+    return this._map.neighbors(ref);
+  }
+  isWater(ref: TileRef): boolean {
+    return this._map.isWater(ref);
+  }
+  isLake(ref: TileRef): boolean {
+    return this._map.isLake(ref);
+  }
+  isCalmBelt(ref: TileRef): boolean {
+    return this._map.isCalmBelt(ref);
+  }
+  isShore(ref: TileRef): boolean {
+    return this._map.isShore(ref);
+  }
+  cost(ref: TileRef): number {
+    return this._map.cost(ref);
+  }
+  terrainType(ref: TileRef): TerrainType {
+    return this._map.terrainType(ref);
+  }
+  forEachTile(fn: (tile: TileRef) => void): void {
+    return this._map.forEachTile(fn);
+  }
+  manhattanDist(c1: TileRef, c2: TileRef): number {
+    return this._map.manhattanDist(c1, c2);
+  }
+  euclideanDistSquared(c1: TileRef, c2: TileRef): number {
+    return this._map.euclideanDistSquared(c1, c2);
+  }
+  bfs(
+    tile: TileRef,
+    filter: (gm: GameMap, tile: TileRef) => boolean,
+  ): Set<TileRef> {
+    return this._map.bfs(tile, filter);
+  }
+  toTileUpdate(tile: TileRef): bigint {
+    return this._map.toTileUpdate(tile);
+  }
+  updateTile(tu: TileUpdate): TileRef {
+    return this._map.updateTile(tu);
+  }
+  numTilesWithFallout(): number {
+    return this._map.numTilesWithFallout();
+  }
+  stats(): Stats {
+    return this._stats;
+  }
+  railNetwork(): RailNetwork {
+    return this._railNetwork;
+  }
+  conquerPlayer(conqueror: Player, conquered: Player) {
+    const gold = conquered.gold();
+    this.displayMessage(
+      `Conquered ${conquered.displayName()} received ${renderNumber(
+        gold,
+      )} gold`,
+      MessageType.CONQUERED_PLAYER,
+      conqueror.id(),
+      gold,
+    );
+    conqueror.addGold(gold);
+    conquered.removeGold(gold);
+    this.addUpdate({
+      conqueredId: conquered.id(),
+      conquerorId: conqueror.id(),
+      gold,
+      type: GameUpdateType.ConquestEvent,
+    });
+
+    // Record stats
+    this.stats().goldWar(conqueror, conquered, gold);
+  }
+}
+
+// Or a more dynamic approach that will catch new enum values:
+const createGameUpdatesMap = (): GameUpdates => {
+  const map = {} as GameUpdates;
+  Object.values(GameUpdateType)
+    .filter((key) => !isNaN(Number(key))) // Filter out reverse mappings
+    .forEach((key) => {
+      map[key as GameUpdateType] = [];
+    });
+  return map;
+};

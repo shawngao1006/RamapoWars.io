@@ -1,0 +1,127 @@
+import { LitElement, html } from "lit";
+import { customElement, property, state } from "lit/decorators.js";
+import { v4 as uuidv4 } from "uuid";
+import { translateText } from "../client/Utils";
+import { UserSettings } from "../core/game/UserSettings";
+import {
+  MAX_USERNAME_LENGTH,
+  validateUsername,
+} from "../core/validations/username";
+import { CrazySDK } from "./CrazyGamesSDK";
+import { AdProvider } from "./AdProvider";
+
+const usernameKey = "username";
+
+@customElement("username-input")
+export class UsernameInput extends LitElement {
+  @state() private username = "";
+  @property({ type: String }) validationError = "";
+  private _isValid = true;
+  private readonly userSettings: UserSettings = new UserSettings();
+
+  // Remove static styles since we're using Tailwind
+
+  createRenderRoot() {
+    // Disable shadow DOM to allow Tailwind classes to work
+    return this;
+  }
+
+  public getCurrentUsername(): string {
+    return this.username;
+  }
+
+  async connectedCallback() {
+    super.connectedCallback();
+    this.username = await this.getStoredUsername();
+    this.dispatchUsernameEvent();
+  }
+
+  render() {
+    return html`
+      <input
+        type="text"
+        .value=${this.username}
+        @input=${this.handleChange}
+        @change=${this.handleChange}
+        placeholder="${translateText("username.enter_username")}"
+        maxlength="${MAX_USERNAME_LENGTH}"
+        class="c-input rounded-xl w-full px-4 py-2 text-2xl"
+      />
+      ${this.validationError
+        ? html`<div
+            id="username-validation-error"
+            class="absolute z-10 w-full mt-2 px-3 py-1 text-lg border rounded
+            bg-white text-red-600 border-red-600 dark:bg-gray-700
+            dark:text-red-300 dark:border-red-300"
+          >
+            ${this.validationError}
+          </div>`
+        : null}
+    `;
+  }
+
+  private handleChange(e: Event) {
+    const input = e.target as HTMLInputElement;
+    this.username = input.value.trim();
+    const result = validateUsername(this.username);
+    this._isValid = result.isValid;
+    if (result.isValid) {
+      this.storeUsername(this.username);
+      this.validationError = "";
+    } else {
+      this.validationError = result.error ?? "";
+    }
+  }
+
+  private async getStoredUsername(): Promise<string> {
+    const storedUsername = localStorage.getItem(usernameKey);
+    if (
+      CrazySDK.isCrazyGames &&
+      !(storedUsername && !storedUsername.includes("Anon"))
+    ) {
+      const username = await CrazySDK.getUsername();
+      if (username) {
+        this.storeUsername(username);
+        return username;
+      }
+    }
+    if (storedUsername) {
+      return storedUsername;
+    }
+    return this.generateNewUsername();
+  }
+
+  private storeUsername(username: string) {
+    if (username) {
+      localStorage.setItem(usernameKey, username);
+    }
+  }
+
+  private dispatchUsernameEvent() {
+    this.dispatchEvent(
+      new CustomEvent("username-change", {
+        detail: { username: this.username },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  private generateNewUsername(): string {
+    const newUsername = "Anon" + this.uuidToThreeDigits();
+    this.storeUsername(newUsername);
+    return newUsername;
+  }
+
+  private uuidToThreeDigits(): string {
+    const uuid = uuidv4();
+    const cleanUuid = uuid.replace(/-/g, "").toLowerCase();
+    const decimal = BigInt(`0x${cleanUuid}`);
+    const threeDigits = decimal % 1000n;
+    return threeDigits.toString().padStart(3, "0");
+  }
+
+  public isValid(): boolean {
+    return this._isValid;
+  }
+}

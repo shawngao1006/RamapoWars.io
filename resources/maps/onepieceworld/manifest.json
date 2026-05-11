@@ -1,0 +1,681 @@
+{
+  "map": {
+    "height": 1948,
+    "num_land_tiles": 2615874,
+    "width": 4110
+  },
+  "mini_map": {
+    "height": 974,
+    "num_land_tiles": 654024,
+    "width": 2055
+  },
+  "name": "One Piece World",
+  "nations": [
+    {
+      "name": "North Blue",
+      "coordinates": [
+        1230,
+        330
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "East Blue",
+      "coordinates": [
+        3062,
+        346
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "West Blue",
+      "coordinates": [
+        281,
+        1260
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "South Blue",
+      "coordinates": [
+        3114,
+        1838
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Yotsuba Region",
+      "coordinates": [
+        3821,
+        200
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Reverse Mountain",
+      "coordinates": [
+        1738,
+        1250
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Nova Marineford",
+      "coordinates": [
+        45,
+        1250
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "Island of Mystoria",
+      "coordinates": [
+        99,
+        1199
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Kingdom of Mogaro",
+      "coordinates": [
+        241,
+        1264
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Punk Hazard",
+      "coordinates": [
+        122,
+        1151
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Risky Red Island",
+      "coordinates": [
+        188,
+        1156
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Raijin Island",
+      "coordinates": [
+        251,
+        1262
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Dressrosa",
+      "coordinates": [
+        227,
+        1206
+      ],
+      "flag": "es",
+      "strength": 2
+    },
+    {
+      "name": "Apple Nine",
+      "coordinates": [
+        318,
+        1135
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Kingdom of Prodence",
+      "coordinates": [
+        336,
+        1161
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Zou",
+      "coordinates": [
+        491,
+        1189
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Whole Cake Island",
+      "coordinates": [
+        576,
+        1115
+      ],
+      "flag": "fr",
+      "strength": 2
+    },
+    {
+      "name": "Sphinx",
+      "coordinates": [
+        633,
+        1153
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Land of Wano",
+      "coordinates": [
+        762,
+        1141
+      ],
+      "flag": "jp",
+      "strength": 3
+    },
+    {
+      "name": "Elbaf",
+      "coordinates": [
+        982,
+        1110
+      ],
+      "flag": "no",
+      "strength": 2
+    },
+    {
+      "name": "Lodestar Island",
+      "coordinates": [
+        1149,
+        1166
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Bilka",
+      "coordinates": [
+        3320,
+        1085
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Pirate Island (Hachinosu)",
+      "coordinates": [
+        1290,
+        1186
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Twin Capes",
+      "coordinates": [
+        1914,
+        1250
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Loguetown",
+      "coordinates": [
+        1930,
+        1250
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Drum Island",
+      "coordinates": [
+        2103,
+        1140
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Whiskey Peak",
+      "coordinates": [
+        1562,
+        1142
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Little Garden",
+      "coordinates": [
+        2298,
+        1144
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Anonymous Islands",
+      "coordinates": [
+        1516,
+        1250
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Kingdom of Alabasta",
+      "coordinates": [
+        2498,
+        1189
+      ],
+      "flag": "eg",
+      "strength": 3
+    },
+    {
+      "name": "Skypiea",
+      "coordinates": [
+        2741,
+        1144
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Jaya",
+      "coordinates": [
+        2748,
+        1144
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Long Ring Long Land",
+      "coordinates": [
+        2985,
+        1203
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Enies Lobby",
+      "coordinates": [
+        3167,
+        1115
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Water Seven",
+      "coordinates": [
+        3279,
+        1211
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Marineford",
+      "coordinates": [
+        3509,
+        1164
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "Sabaody Archipelago",
+      "coordinates": [
+        3165,
+        1115
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Amazon Lily (Island of Women)",
+      "coordinates": [
+        3793,
+        1379
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Rusukaina",
+      "coordinates": [
+        3860,
+        1370
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Thriller Bark",
+      "coordinates": [
+        3871,
+        1155
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Impel Down",
+      "coordinates": [
+        3740,
+        1370
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Fish-Man Island",
+      "coordinates": [
+        3924,
+        1375
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Mary Geoise",
+      "coordinates": [
+        4051,
+        1250
+      ],
+      "flag": "",
+      "strength": 3
+    },
+    {
+      "name": "Polestar Archipelago",
+      "coordinates": [
+        1913,
+        1122
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Baratie",
+      "coordinates": [
+        1800,
+        600
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Cocoyasi Village",
+      "coordinates": [
+        2090,
+        190
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Conomi Islands",
+      "coordinates": [
+        2120,
+        205
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Shells Town",
+      "coordinates": [
+        2618,
+        279
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Goat Island",
+      "coordinates": [
+        2445,
+        253
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Syrup Village",
+      "coordinates": [
+        2898,
+        398
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Foosha Village",
+      "coordinates": [
+        2799,
+        143
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Village of Strange Animals",
+      "coordinates": [
+        2910,
+        302
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Gecko Islands",
+      "coordinates": [
+        3526,
+        173
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Organ Islands",
+      "coordinates": [
+        3779,
+        319
+      ],
+      "flag": "",
+      "strength": 1
+    },
+    {
+      "name": "Doshi Region",
+      "coordinates": [
+        4042,
+        106
+      ],
+      "flag": "",
+      "strength": 2
+    },
+    {
+      "name": "Boin Archipelago",
+      "coordinates": [
+        950,
+        1083
+      ],
+      "flag": "jp",
+      "strength": 2
+    },
+    {
+      "name": "Spice Bean Island",
+      "coordinates": [
+        2327,
+        1127
+      ],
+      "flag": "id",
+      "strength": 2
+    },
+    {
+      "name": "Gyoverly Hills",
+      "coordinates": [
+        3545,
+        1139
+      ],
+      "flag": "it",
+      "strength": 2
+    },
+    {
+      "name": "Kuraigana Island",
+      "coordinates": [
+        722,
+        1229
+      ],
+      "flag": "hr",
+      "strength": 2
+    },
+    {
+      "name": "Torino Kingdom",
+      "coordinates": [
+        2298,
+        1144
+      ],
+      "flag": "br",
+      "strength": 2
+    },
+    {
+      "name": "Momoiro Island",
+      "coordinates": [
+        3490,
+        1229
+      ],
+      "flag": "ru",
+      "strength": 2
+    },
+    {
+      "name": "Marine Headquarters",
+      "coordinates": [
+        3515,
+        1170
+      ],
+      "flag": "Marine",
+      "strength": 3
+    },
+    {
+      "name": "New Marineford",
+      "coordinates": [
+        50,
+        1300
+      ],
+      "flag": "Marine",
+      "strength": 3
+    },
+    {
+      "name": "G-1",
+      "coordinates": [
+        3480,
+        1130
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "G-2",
+      "coordinates": [
+        2850,
+        1180
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "G-3",
+      "coordinates": [
+        2100,
+        1120
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "G-4",
+      "coordinates": [
+        900,
+        1180
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "G-5",
+      "coordinates": [
+        500,
+        1500
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "G-14",
+      "coordinates": [
+        2000,
+        1700
+      ],
+      "flag": "Marine",
+      "strength": 2
+    },
+    {
+      "name": "153rd Branch",
+      "coordinates": [
+        2625,
+        290
+      ],
+      "flag": "Marine",
+      "strength": 1
+    },
+    {
+      "name": "16th Branch",
+      "coordinates": [
+        2250,
+        320
+      ],
+      "flag": "Marine",
+      "strength": 1
+    },
+    {
+      "name": "77th Branch",
+      "coordinates": [
+        2800,
+        280
+      ],
+      "flag": "Marine",
+      "strength": 1
+    },
+    {
+      "name": "80th Branch",
+      "coordinates": [
+        350,
+        1380
+      ],
+      "flag": "Marine",
+      "strength": 1
+    },
+    {
+      "name": "Loguetown Marine Base",
+      "coordinates": [
+        1940,
+        1240
+      ],
+      "flag": "Marine",
+      "strength": 1
+    }
+  ]
+}

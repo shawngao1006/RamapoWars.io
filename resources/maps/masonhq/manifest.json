@@ -1,0 +1,14 @@
+{
+  "map": {
+    "height": 1000,
+    "num_land_tiles": 278360,
+    "width": 1875
+  },
+  "mini_map": {
+    "height": 500,
+    "num_land_tiles": 69479,
+    "width": 937
+  },
+  "name": "Mason's HQ",
+  "nations": []
+}
